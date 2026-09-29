@@ -77,7 +77,6 @@ public class OperationWebEidAuth: NFCOperationBase, OperationWebEidAuthProtocol 
 
     // MARK: - NFCTagReaderSessionDelegate
 
-    // swiftlint:disable:next cyclomatic_complexity
     public override func tagReaderSession(_ session: NFCTagReaderSession, didDetect tags: [NFCTag]) {
         Task { @MainActor in
             defer {
@@ -104,13 +103,10 @@ public class OperationWebEidAuth: NFCOperationBase, OperationWebEidAuthProtocol 
 
                 updateAlertMessage(step: 3)
 
-                let (retryCount, pinActive) = try await cardCommands.readCodeTryCounterRecord(.pin1)
+                let (retryCount, _) = try await cardCommands.readCodeTryCounterRecord(.pin1)
 
                 if retryCount == 0 {
                     throw IdCardInternalError.remainingPinRetryCount(Int(retryCount))
-                }
-                if !pinActive {
-                    throw IdCardInternalError.pinLocked
                 }
                 let authCert = try await cardCommands.readAuthenticationCertificate()
                 let signerCert = try await cardCommands.readSignatureCertificate()
