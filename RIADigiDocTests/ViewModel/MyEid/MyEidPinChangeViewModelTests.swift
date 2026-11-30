@@ -288,6 +288,70 @@ final class MyEidPinChangeViewModelTests {
         #expect(viewModel.inputErrorMessageExtraArguments == [CodeType.pin1.name])
     }
 
+    @Test(arguments: [CodeType.pin1, CodeType.pin2, CodeType.puk])
+    func verifyNewCode_rejectsNewCodeSameAsCurrentWhenChanging(codeType: CodeType) async throws {
+        let viewModel = MyEidPinChangeViewModel(
+            pinAction: .change,
+            codeType: codeType,
+            personalCode: "39001010000",
+            actionMethod: .idCardViaNFC,
+            sharedMyEidSession: mockSharedMyEidSession,
+            operationChangePin: mockOperationChangePin,
+            operationUnblockPin: mockOperationUnblockPin
+        )
+        viewModel.input = "48271935"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        viewModel.input = "48271935"
+        viewModel.verifyNewCode()
+
+        #expect(viewModel.isNewCodeSameAsCurrent == true)
+        #expect(viewModel.inputErrorMessage == nil)
+    }
+
+    @Test
+    func submit_staysOnNewStepWhenNewPinSameAsCurrent() async throws {
+        let viewModel = MyEidPinChangeViewModel(
+            pinAction: .change,
+            codeType: .pin1,
+            personalCode: "39001010000",
+            actionMethod: .idCardViaNFC,
+            sharedMyEidSession: mockSharedMyEidSession,
+            operationChangePin: mockOperationChangePin,
+            operationUnblockPin: mockOperationUnblockPin
+        )
+        viewModel.input = "4827"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        viewModel.input = "4827"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        #expect(viewModel.step == .new)
+        #expect(viewModel.newCode == nil)
+        #expect(viewModel.isNewCodeSameAsCurrent == true)
+    }
+
+    @Test
+    func verifyNewCode_allowsNewPinSameAsPukWhenUnblocking() async throws {
+        let viewModel = MyEidPinChangeViewModel(
+            pinAction: .unblock,
+            codeType: .pin1,
+            personalCode: "39001010000",
+            actionMethod: .idCardViaNFC,
+            sharedMyEidSession: mockSharedMyEidSession,
+            operationChangePin: mockOperationChangePin,
+            operationUnblockPin: mockOperationUnblockPin
+        )
+        viewModel.input = "48271935"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        viewModel.input = "48271935"
+        viewModel.verifyNewCode()
+
+        #expect(viewModel.isNewCodeSameAsCurrent == false)
+        #expect(viewModel.inputErrorMessage == nil)
+    }
+
     // MARK: - verifyRepeatedCode tests
 
     @Test

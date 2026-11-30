@@ -25,6 +25,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
     var input: String = ""
     private(set) var inputErrorMessage: String?
     private(set) var inputErrorMessageExtraArguments: [String] = []
+    private(set) var isNewCodeSameAsCurrent: Bool = false
     private(set) var errorMessage: String?
     private(set) var errorMessageExtraArguments: [String] = []
     private(set) var isBlocked: Bool = false
@@ -79,7 +80,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
             advance()
         case .new:
             verifyNewCode()
-            guard inputErrorMessage == nil else {
+            guard inputErrorMessage == nil, !isNewCodeSameAsCurrent else {
                 return
             }
             setNewCode(input)
@@ -145,6 +146,12 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
     func verifyNewCode() {
         let newCode = Array(input.utf8)
 
+        if pinAction == .change, let currentCode, newCode == currentCode {
+            resetInputError()
+            isNewCodeSameAsCurrent = true
+            return
+        }
+
         if containsSameDigits(pin: newCode) || isCodeTooEasy(pin: newCode) {
             inputErrorMessage = "PIN too easy"
             inputErrorMessageExtraArguments = [codeType.name]
@@ -174,6 +181,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
     private func resetInputError() {
         inputErrorMessage = nil
         inputErrorMessageExtraArguments = []
+        isNewCodeSameAsCurrent = false
     }
 
     private func resetErrorMessage() {
