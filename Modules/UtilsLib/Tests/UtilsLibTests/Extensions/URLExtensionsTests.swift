@@ -126,6 +126,33 @@ struct URLExtensionsTests {
     }
 
     @Test
+    func hasDuplicateZipEntries_returnTrueWhenEntryNameRepeats() throws {
+        let mockContainer = try TestContainerUtil.createMockContainer(
+            withEntries: [
+                (key: "mimetype", value: Constants.MimeType.Asice),
+                (key: "META-INF/ASiCManifest001.xml", value: "<ASiCManifest/>"),
+                (key: "META-INF/ASiCManifest001.xml", value: "<ASiCManifest/>")
+            ],
+            containerExtension: "asice")
+        defer { try? FileManager.default.removeItem(at: mockContainer) }
+
+        #expect(mockContainer.hasDuplicateZipEntries())
+    }
+
+    @Test
+    func hasDuplicateZipEntries_returnFalseWhenEntryNamesAreUnique() throws {
+        let mockContainer = try TestContainerUtil.createMockContainer(
+            with: [
+                "mimetype": Constants.MimeType.Asice,
+                "META-INF/ASiCManifest001.xml": "<ASiCManifest/>"
+            ],
+            containerExtension: "asice")
+        defer { try? FileManager.default.removeItem(at: mockContainer) }
+
+        #expect(!mockContainer.hasDuplicateZipEntries())
+    }
+
+    @Test
     func isDdoc_success() async {
         do {
             let mockContainer = try TestContainerUtil.createMockContainer(

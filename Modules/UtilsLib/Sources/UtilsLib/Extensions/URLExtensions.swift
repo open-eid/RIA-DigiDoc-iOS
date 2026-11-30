@@ -296,6 +296,17 @@ extension URL {
         await containsZipEntry(named: ".\(Constants.Extension.Ddoc)", fileUtil: fileUtil)
     }
 
+    public func hasDuplicateZipEntries() -> Bool {
+        do {
+            guard try isZipFile() else { return false }
+            let archive = try Archive(url: self, accessMode: .read)
+            var entryPaths = Set<String>()
+            return archive.contains { !entryPaths.insert($0.path).inserted }
+        } catch {
+            return false
+        }
+    }
+
     private func containsZipEntry(named name: String, fileUtil: FileUtilProtocol) async -> Bool {
         do {
             guard try isZipFile() else { return false }

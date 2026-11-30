@@ -31,7 +31,7 @@ actor SivaService: SivaServiceProtocol {
             return false
         }
 
-        guard let file = files.first else { return false }
+        guard let file = files.first, !file.hasDuplicateZipEntries() else { return false }
 
         let mimetype = await mimeTypeResolver.mimeType(url: file).lowercased()
 
