@@ -95,6 +95,40 @@ struct URLExtensionsTests {
     }
 
     @Test
+    func isContainer_returnTrueForMalformedEdoc() async throws {
+        let edocURL = try TestFileUtil.getTemporaryDirectory(subfolder: "URLExtensionsTests")
+            .appending(path: "\(UUID().uuidString).edoc")
+        try Data("not a container".utf8).write(to: edocURL)
+        defer { try? FileManager.default.removeItem(at: edocURL) }
+
+        mockMimetypeDecoder.parseHandler = { _ in ContainerType.none }
+
+        let isContainer = await edocURL.isContainer(
+            fileUtil: mockFileUtil,
+            mimeTypeDecoder: mockMimetypeDecoder
+        )
+
+        #expect(isContainer)
+    }
+
+    @Test
+    func mimetype_returnDdocMimeTypeForMalformedDdoc() async throws {
+        let ddocURL = try TestFileUtil.getTemporaryDirectory(subfolder: "URLExtensionsTests")
+            .appending(path: "\(UUID().uuidString).ddoc")
+        try Data("<SignedDoc format=\"UNKNOWN\"><DataFile>".utf8).write(to: ddocURL)
+        defer { try? FileManager.default.removeItem(at: ddocURL) }
+
+        mockMimetypeDecoder.parseHandler = { _ in ContainerType.none }
+
+        let mimetype = await ddocURL.mimeType(
+            fileUtil: mockFileUtil,
+            mimeTypeDecoder: mockMimetypeDecoder
+        )
+
+        #expect(mimetype == Constants.MimeType.Ddoc)
+    }
+
+    @Test
     func isAsicContainer_successWithContainerFile() async {
         let mockContainer = try? TestContainerUtil.createMockContainer(
             with: ["mimetype": Constants.MimeType.Asice],

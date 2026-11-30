@@ -70,7 +70,7 @@ extension URL {
             }
         }
 
-        if await isDdoc(mimeTypeDecoder: mimeTypeDecoder) {
+        if await isDdoc(mimeTypeDecoder: mimeTypeDecoder) || hasExtension(Constants.Extension.Ddoc) {
             return Constants.MimeType.Ddoc
         }
 
@@ -86,6 +86,10 @@ extension URL {
         mimeTypeDecoder: MimeTypeDecoderProtocol = mimeTypeDecoder()
     ) async -> Bool {
         if await isAsicContainer(fileUtil: fileUtil) {
+            return true
+        }
+
+        if Constants.Container.ContainerExtensions.contains(where: hasExtension) {
             return true
         }
 
@@ -312,6 +316,10 @@ extension URL {
         let isZip = fileData.starts(with: [0x50, 0x4b, 0x03, 0x04])
         try fileHandle.close()
         return isZip
+    }
+
+    private func hasExtension(_ fileExtension: String) -> Bool {
+        pathExtension.caseInsensitiveCompare(fileExtension) == .orderedSame
     }
 
     private func mimeTypeForFileExtension() -> String? {
