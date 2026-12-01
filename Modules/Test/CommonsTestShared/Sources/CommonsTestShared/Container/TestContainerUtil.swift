@@ -9,6 +9,13 @@ public struct TestContainerUtil {
     public init() {}
 
     public static func createMockContainer(with files: [String: String], containerExtension: String) throws -> URL {
+        try createMockContainer(withEntries: Array(files), containerExtension: containerExtension)
+    }
+
+    public static func createMockContainer(
+        withEntries entries: [(key: String, value: String)],
+        containerExtension: String
+    ) throws -> URL {
         let subfolder = "TestContainers"
         let tempDirectory = try TestFileUtil.getTemporaryDirectory(subfolder: subfolder)
         let uniqueZipName = "\(UUID().uuidString).\(containerExtension)"
@@ -16,7 +23,7 @@ public struct TestContainerUtil {
 
         do {
             let archive = try Archive(url: zipURL, accessMode: .create)
-            for (fileName, fileContent) in files {
+            for (fileName, fileContent) in entries {
                 let fileData = fileContent.data(using: .utf8)
                 guard let fileData else {
                     preconditionFailure("Unable to get file data")

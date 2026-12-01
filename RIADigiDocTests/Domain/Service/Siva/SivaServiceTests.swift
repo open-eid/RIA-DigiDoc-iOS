@@ -117,6 +117,29 @@ struct SivaServiceTests {
     }
 
     @Test
+    func isSivaConfirmationNeeded_returnFalseForCadesContainerWithDuplicateEntries() async throws {
+        let signature = URL(fileURLWithPath: "/mock/path/signature001.p7s")
+        let mockContainer = try TestContainerUtil.createMockContainer(
+            withEntries: [
+                (key: "mimetype", value: Constants.MimeType.Asice),
+                (key: "META-INF/ASiCManifest001.xml", value: "<ASiCManifest/>"),
+                (key: "META-INF/ASiCManifest001.xml", value: "<ASiCManifest/>"),
+                (key: "META-INF/\(signature.lastPathComponent)", value: "signature")
+            ],
+            containerExtension: "asice")
+        defer { try? FileManager.default.removeItem(at: mockContainer) }
+
+        mockMimetypeResolver.mimeTypeHandler = { _ in Constants.MimeType.Asice }
+        mockFileUtil.getFileFromZipFileHandler = { _, name in
+            name.contains("p7s") ? signature : nil
+        }
+
+        let isSivaConfirmationNeeded = await service.isSivaConfirmationNeeded(files: [mockContainer])
+
+        #expect(!isSivaConfirmationNeeded)
+    }
+
+    @Test
     func isSivaConfirmationNeeded_returnFalseWithNonSivaContainerMimetype() async {
         let file = URL(fileURLWithPath: "/tmp/other.txt")
 
