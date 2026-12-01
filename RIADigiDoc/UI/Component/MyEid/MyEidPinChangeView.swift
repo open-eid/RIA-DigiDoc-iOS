@@ -133,6 +133,7 @@ struct MyEidPinChangeView: View {
 
     private var isInputError: Bool {
         !inputErrorMessage.isEmpty ||
+        viewModel.isNewCodeSameAsCurrent ||
         !viewModel.isPINLengthValid(for: currentCodeType, pin: Array(viewModel.input.utf8))
     }
 
