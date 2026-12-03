@@ -7,4 +7,5 @@ public enum KeychainKey: String, CaseIterable, Sendable {
     case nfcCANKey = "nfc_can_key"
     case tempCANKey = "temp_can_key"
     case signingCertKey = "signing_cert_key"
+    case webEidSigningCANKey = "web_eid_signing_can_key"
 }

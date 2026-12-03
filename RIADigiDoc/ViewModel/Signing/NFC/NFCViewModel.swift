@@ -193,6 +193,56 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
         await keychainStore.remove(key: .tempCANKey)
     }
 
+    func saveWebEidSigningCAN(_ can: String, signingCertBase64: String, requiresPasscode: Bool) async {
+        do {
+            let data = try JSONEncoder().encode(
+                CachedSigningCertificate(can: can, certificate: signingCertBase64)
+            )
+            let saved = await keychainStore.save(
+                key: KeychainKey.webEidSigningCANKey.rawValue,
+                info: data,
+                withPasscodeSetOnly: requiresPasscode
+            )
+            if !saved {
+                NFCViewModel.logger().error("Failed to save Web eID signing CAN")
+            }
+        } catch {
+            NFCViewModel.logger().error(
+                "Unable to encode Web eID signing CAN: \(error.localizedDescription)"
+            )
+        }
+    }
+
+    func retrieveWebEidSigningCAN(signingCertBase64: String) async -> String? {
+        guard let storedData = await keychainStore.retrieve(key: .webEidSigningCANKey) else {
+            return nil
+        }
+
+        let cached: CachedSigningCertificate
+        do {
+            cached = try JSONDecoder().decode(CachedSigningCertificate.self, from: storedData)
+        } catch {
+            NFCViewModel.logger().error(
+                "Unable to decode Web eID signing CAN: \(error.localizedDescription)"
+            )
+            return nil
+        }
+
+        guard let storedCert = Data(base64Encoded: cached.certificate),
+              let requestedCert = Data(base64Encoded: signingCertBase64),
+              storedCert == requestedCert,
+              !cached.can.isEmpty,
+              isValidCANFormat(cached.can) else {
+            return nil
+        }
+
+        return cached.can
+    }
+
+    func clearWebEidSigningCAN() async {
+        await keychainStore.remove(key: .webEidSigningCANKey)
+    }
+
     private func saveCAN(_ can: String, key: KeychainKey, requiresPasscode: Bool) async -> Bool {
         let saved = await keychainStore.save(
             key: key.rawValue,

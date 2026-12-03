@@ -26,6 +26,7 @@ struct NFCInputView: View {
     private let isWebEidAuthenticating: Bool
 
     let isWebEid: Bool
+    private let isCanLocked: Bool
 
     private var canNumberTitle: String {
         languageSettings.localized("CAN number")
@@ -59,6 +60,7 @@ struct NFCInputView: View {
         showPinField: Bool = true,
         isWebEidAuthenticating: Bool = false,
         isWebEid: Bool = false,
+        isCanLocked: Bool = false,
     ) {
         self._canNumber = canNumber
         self._rememberMe = rememberMe
@@ -71,6 +73,7 @@ struct NFCInputView: View {
         self.showPinField = showPinField
         self.isWebEidAuthenticating = isWebEidAuthenticating
         self.isWebEid = isWebEid
+        self.isCanLocked = isCanLocked
     }
 
     var body: some View {
@@ -103,7 +106,7 @@ struct NFCInputView: View {
                     }
                 }
             }
-            if !isWebEidAuthenticating {
+            if !isWebEidAuthenticating && !isCanLocked {
                 VStack(spacing: Dimensions.Padding.ZeroPadding) {
                     ToggleSection(isOn: $rememberMe, label: languageSettings.localized("Remember me"))
                         .padding(.trailing, Dimensions.Padding.XSPadding)
@@ -129,6 +132,7 @@ struct NFCInputView: View {
                 title: canNumberTitle,
                 placeholder: canNumberTitle,
                 text: $canNumber,
+                isDisabled: isCanLocked,
                 isError: !(canNumberError?.isEmpty ?? true),
                 errorText: canNumberError ?? "",
                 keyboardType: .numberPad,

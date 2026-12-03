@@ -635,6 +635,102 @@ final class NFCViewModelTests {
         #expect(mockKeychainStore.removeKeyCallCount == 1)
     }
 
+    private func storeWebEidSigningCANInMemory() {
+        let keychainStore = mockKeychainStore
+        keychainStore.saveHandler = { key, _, _ in
+            #expect(key == KeychainKey.webEidSigningCANKey.rawValue)
+            return true
+        }
+        keychainStore.retrieveKeyHandler = { key in
+            #expect(key == .webEidSigningCANKey)
+            return keychainStore.saveArgValues.last?.info
+        }
+    }
+
+    @Test
+    func retrieveWebEidSigningCAN_whenSigningCertMatches_returnsSavedCAN() async {
+        storeWebEidSigningCANInMemory()
+        let cert = Data([0x30, 0x01, 0x02]).base64EncodedString()
+
+        await viewModel.saveWebEidSigningCAN("123456", signingCertBase64: cert, requiresPasscode: false)
+        let result = await viewModel.retrieveWebEidSigningCAN(signingCertBase64: cert)
+
+        #expect(result == "123456")
+    }
+
+    @Test
+    func retrieveWebEidSigningCAN_whenSigningCertDiffers_returnsNil() async {
+        storeWebEidSigningCANInMemory()
+
+        await viewModel.saveWebEidSigningCAN(
+            "123456",
+            signingCertBase64: Data([0x30, 0x01, 0x02]).base64EncodedString(),
+            requiresPasscode: false
+        )
+        let result = await viewModel.retrieveWebEidSigningCAN(
+            signingCertBase64: Data([0x30, 0x01, 0x03]).base64EncodedString()
+        )
+
+        #expect(result == nil)
+    }
+
+    @Test
+    func retrieveWebEidSigningCAN_whenNothingSaved_returnsNil() async {
+        mockKeychainStore.retrieveKeyHandler = { _ in nil }
+
+        let result = await viewModel.retrieveWebEidSigningCAN(
+            signingCertBase64: Data([0x30]).base64EncodedString()
+        )
+
+        #expect(result == nil)
+    }
+
+    @Test
+    func retrieveWebEidSigningCAN_whenStoredDataIsCorrupt_returnsNil() async {
+        mockKeychainStore.retrieveKeyHandler = { _ in Data("not json".utf8) }
+
+        let result = await viewModel.retrieveWebEidSigningCAN(
+            signingCertBase64: Data([0x30]).base64EncodedString()
+        )
+
+        #expect(result == nil)
+    }
+
+    @Test
+    func retrieveWebEidSigningCAN_whenSavedCANIsEmpty_returnsNil() async {
+        storeWebEidSigningCANInMemory()
+        let cert = Data([0x30]).base64EncodedString()
+
+        await viewModel.saveWebEidSigningCAN("", signingCertBase64: cert, requiresPasscode: false)
+        let result = await viewModel.retrieveWebEidSigningCAN(signingCertBase64: cert)
+
+        #expect(result == nil)
+    }
+
+    @Test(arguments: [true, false])
+    func saveWebEidSigningCAN_passesPasscodeRequirementToKeychain(requiresPasscode: Bool) async {
+        storeWebEidSigningCANInMemory()
+
+        await viewModel.saveWebEidSigningCAN(
+            "123456",
+            signingCertBase64: Data([0x30]).base64EncodedString(),
+            requiresPasscode: requiresPasscode
+        )
+
+        #expect(mockKeychainStore.saveArgValues.map(\.withPasscodeSetOnly) == [requiresPasscode])
+    }
+
+    @Test
+    func clearWebEidSigningCAN_removesWebEidSigningCANKey() async {
+        mockKeychainStore.removeKeyHandler = { key in
+            #expect(key == .webEidSigningCANKey)
+        }
+
+        await viewModel.clearWebEidSigningCAN()
+
+        #expect(mockKeychainStore.removeKeyCallCount == 1)
+    }
+
     @Test
     func saveInputData_whenPasscodeProtectedWriteFails_storesNoCANAndRecordsNotRemembered() async {
         mockDataStore.setWebEidRememberMeHandler = { _ in }
