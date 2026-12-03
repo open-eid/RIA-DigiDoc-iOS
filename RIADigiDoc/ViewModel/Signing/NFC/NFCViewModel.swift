@@ -483,6 +483,11 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
                 strings: strings
             )
             NFCViewModel.logger().info("NFC: Web eID authenticated successfully")
+            if result.isPin2ChangeRequired {
+                showNfcAlertMessage = true
+                nfcAlertMessageKey = "PIN2 locked"
+                nfcAlertMessageUrl = "PIN2 locked URL"
+            }
             return result
         } catch {
             NFCViewModel.logger().error("NFC: Web eID auth operation failed")

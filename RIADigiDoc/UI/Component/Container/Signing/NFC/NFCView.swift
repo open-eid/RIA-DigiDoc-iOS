@@ -42,6 +42,8 @@ struct NFCView: View {
     @State private var taskAuth: Task<Void, Never>?
     @State private var taskCertificate: Task<Void, Never>?
 
+    @State private var pendingWebEidAuthResult: WebEidAuthReturnData?
+
     private var isNFCSupported: Bool {
         viewModel.isNFCSupported()
     }
@@ -306,6 +308,7 @@ struct NFCView: View {
         ) {
             Button(languageSettings.localized("OK")) {
                 viewModel.resetErrors()
+                continuePendingWebEidAuth()
             }
 
             if let messageUrl = viewModel.nfcAlertMessageUrl, !messageUrl.isEmpty {
@@ -313,6 +316,8 @@ struct NFCView: View {
                     if let url = URL(string: languageSettings.localized(messageUrl)),
                        UIApplication.shared.canOpenURL(url) {
                         openURL(url)
+                    } else {
+                        continuePendingWebEidAuth()
                     }
                     viewModel.resetErrors()
                     isInProgress = false
@@ -379,6 +384,10 @@ struct NFCView: View {
             cancelSigningWebEid()
         }
         .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active, pendingWebEidAuthResult != nil, !viewModel.showNfcAlertMessage {
+                viewModel.showNfcAlertMessage = true
+            }
+
             if newPhase == .background {
                 cancelMyEid()
                 cancelDecrypt()
@@ -565,15 +574,33 @@ struct NFCView: View {
             let encodedCert = result.signingCert.base64EncodedString()
             await viewModel.setSigningCertificate(encodedCert)
 
-            await webEidViewModel.handleWebEidAuthResult(
-                authCert: result.authCert,
-                signingCert: result.signingCert,
-                signature: result.signatureArray
-            )
+            if result.isPin2ChangeRequired {
+                pendingWebEidAuthResult = result
+                return
+            }
 
-            onSuccessWebEid()
-            dismiss()
+            await completeWebEidAuth(result)
         }
+    }
+
+    private func continuePendingWebEidAuth() {
+        guard let result = pendingWebEidAuthResult else { return }
+        pendingWebEidAuthResult = nil
+
+        Task {
+            await completeWebEidAuth(result)
+        }
+    }
+
+    private func completeWebEidAuth(_ result: WebEidAuthReturnData) async {
+        await webEidViewModel.handleWebEidAuthResult(
+            authCert: result.authCert,
+            signingCert: result.signingCert,
+            signature: result.signatureArray
+        )
+
+        onSuccessWebEid()
+        dismiss()
     }
 
     private func certificate() {

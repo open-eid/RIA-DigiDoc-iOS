@@ -947,6 +947,52 @@ final class NFCViewModelTests {
     }
 
     @Test
+    func auth_showsPin2ChangeRequiredAlertWhenPin2NotChanged() async {
+        mockDataStore.getSelectedLanguageHandler = { "et" }
+        mockUserAgentUtil.userAgentHandler = { _, _ in "TestUserAgent" }
+        mockOperationWebEidAuth.startOperationHandler = { _, _, _, _, _, _ in
+            WebEidAuthReturnData(
+                authCert: Data(),
+                signingCert: Data(),
+                signatureArray: Data(),
+                isPin2ChangeRequired: true
+            )
+        }
+
+        let result = await viewModel.auth(
+            canNumber: "123456",
+            pin1: "12345",
+            origin: "origin",
+            challenge: "challenge",
+            strings: mockNFCSessionStrings
+        )
+
+        #expect(result?.isPin2ChangeRequired == true)
+        #expect(viewModel.showNfcAlertMessage)
+        #expect(viewModel.nfcAlertMessageKey == "PIN2 locked")
+        #expect(viewModel.nfcAlertMessageUrl == "PIN2 locked URL")
+        #expect(viewModel.nfcErrorKey == nil)
+    }
+
+    @Test
+    func auth_doesNotShowAlertWhenPin2Changed() async {
+        mockDataStore.getSelectedLanguageHandler = { "et" }
+        mockUserAgentUtil.userAgentHandler = { _, _ in "TestUserAgent" }
+
+        let result = await viewModel.auth(
+            canNumber: "123456",
+            pin1: "12345",
+            origin: "origin",
+            challenge: "challenge",
+            strings: mockNFCSessionStrings
+        )
+
+        #expect(result != nil)
+        #expect(!viewModel.showNfcAlertMessage)
+        #expect(viewModel.nfcAlertMessageKey == nil)
+    }
+
+    @Test
     func auth_setsNfcErrorKeyOnOperationFailure() async {
         mockDataStore.getSelectedLanguageHandler = {
             "et"
