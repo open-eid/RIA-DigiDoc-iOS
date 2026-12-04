@@ -198,6 +198,7 @@ struct TopBar: View {
                         .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                         .foregroundStyle(theme.onSurfaceVariant)
                 }
+                .focusEffectDisabled()
                 .accessibilityLabel(languageSettings.localized(leftIconAccessibility))
                 .accessibilityInputLabels(
                     voiceControlInputLabels(leftIconAccessibilityInput, leftIconAccessibility)

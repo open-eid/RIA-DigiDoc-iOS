@@ -26,6 +26,7 @@ struct BottomSheet: View {
                         .foregroundStyle(theme.onSurface)
                         .accessibilityLabel(languageSettings.localized("Close"))
                 })
+                .focusEffectDisabled()
             }
             .padding(Dimensions.Padding.SPadding)
 
@@ -70,6 +71,7 @@ struct BottomSheet: View {
                             .foregroundStyle(theme.onSurface)
                             .padding(.horizontal, Dimensions.Padding.MPadding)
                         })
+                    .focusEffectDisabled()
                     .accessibilityFocused($focusedButtonTitle, equals: item.title)
                 }
             }
