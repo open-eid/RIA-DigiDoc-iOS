@@ -94,6 +94,7 @@ struct PrimaryButton: View {
             .focusable(isButtonEnabled)
             .focused($isKeyboardFocused)
             .onKeyPress(.return) { activateFromKeyboard() }
+            .accessibilityAction { _ = activateFromKeyboard() }
             .accessibilityFocused($isFocused)
             .onAppear {
                 Task {
