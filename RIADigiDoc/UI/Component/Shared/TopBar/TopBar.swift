@@ -197,8 +197,9 @@ struct TopBar: View {
                         .scaledToFit()
                         .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                         .foregroundStyle(theme.onSurfaceVariant)
+                        .focusCursorPadding()
                 }
-                .focusEffectDisabled()
+                .focusCursorPaddingCompensation()
                 .accessibilityLabel(languageSettings.localized(leftIconAccessibility))
                 .accessibilityInputLabels(
                     voiceControlInputLabels(leftIconAccessibilityInput, leftIconAccessibility)
@@ -241,7 +242,9 @@ struct TopBar: View {
                                         .offset(x: Dimensions.Padding.XSPadding, y: -Dimensions.Padding.XSPadding)
                                 }
                             }
+                            .focusCursorPadding()
                         }
+                        .focusCursorPaddingCompensation()
                         .accessibilityLabel(languageSettings.localized(extraButtonIconAccessibility))
                         .accessibilityInputLabels(
                             voiceControlInputLabels(
@@ -257,7 +260,9 @@ struct TopBar: View {
                                 .scaledToFit()
                                 .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                                 .foregroundStyle(theme.onSurfaceVariant)
+                                .focusCursorPadding()
                         }
+                        .focusCursorPaddingCompensation()
                         .accessibilityLabel(languageSettings.localized(rightPrimaryIconAccessibility))
                         .accessibilityInputLabels(
                             voiceControlInputLabels(
@@ -274,7 +279,9 @@ struct TopBar: View {
                             .scaledToFit()
                             .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                             .foregroundStyle(theme.onSurfaceVariant)
+                            .focusCursorPadding()
                     }
+                    .focusCursorPaddingCompensation()
                     .accessibilityLabel(languageSettings.localized(rightSecondaryIconAccessibility))
                     .accessibilityInputLabels(
                         voiceControlInputLabels(

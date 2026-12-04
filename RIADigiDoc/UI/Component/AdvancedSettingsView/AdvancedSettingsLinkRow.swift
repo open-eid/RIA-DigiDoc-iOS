@@ -29,8 +29,10 @@ struct AdvancedSettingsLinkRow: View {
             }
             .contentShape(Rectangle())
             .padding(.vertical, Dimensions.Padding.SPadding)
+            .focusCursorPadding(.horizontal)
         }
         .buttonStyle(.plain)
+        .focusCursorPaddingCompensation(.horizontal)
         .accessibilityLabel(label.lowercased())
     }
 }
