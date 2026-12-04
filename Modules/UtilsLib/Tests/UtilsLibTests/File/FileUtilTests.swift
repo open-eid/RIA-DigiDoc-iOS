@@ -82,6 +82,266 @@ struct FileUtilTests {
         try FileManager.default.removeItem(at: zipFileURL)
     }
 
+    @Test(arguments: [
+        ("../../../escaped/mimetype", "mimetype"),
+        ("/absolute/mimetype", "mimetype"),
+        ("..\\..\\mimetype", "..\\..\\mimetype")
+    ])
+    func getFileFromZipFile_extractsUntrustedEntryPathDirectlyInsideTempDirectory(
+        entryPath: String,
+        expectedFileName: String
+    ) async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            with: [entryPath: "attacker"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+        let tempDirectory = try getTempDirectory()
+
+        let extractedFile = try #require(await fileUtil.getFileFromZipFile(
+            from: zipFileURL,
+            fileNameToFind: "mimetype"
+        ))
+
+        #expect(extractedFile.resolvedPath == tempDirectory.appending(path: expectedFileName).resolvedPath)
+        #expect(try String(contentsOf: extractedFile, encoding: .utf8) == "attacker")
+        #expect(!FileManager.default.fileExists(atPath: baseDirectory.appending(path: "escaped").path))
+    }
+
+    @Test
+    func getFileFromZipFile_doesNotOverwriteFileOutsideTempDirectory() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let tempDirectory = try getTempDirectory()
+        let victimFile = baseDirectory.appending(path: "victim/mimetype")
+        try FileManager.default.createDirectory(
+            at: victimFile.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try Data("original".utf8).write(to: victimFile)
+        let traversal = String(repeating: "../", count: traversalDepth(from: tempDirectory, to: baseDirectory))
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            with: ["\(traversal)victim/mimetype": "attacker"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+
+        let extractedFile = try #require(await fileUtil.getFileFromZipFile(
+            from: zipFileURL,
+            fileNameToFind: "mimetype"
+        ))
+
+        #expect(extractedFile.resolvedPath == tempDirectory.appending(path: "mimetype").resolvedPath)
+        #expect(try String(contentsOf: victimFile, encoding: .utf8) == "original")
+    }
+
+    @Test
+    func getFileFromZipFile_replacesDanglingSymlinkInTempDirectory() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let outsideTarget = baseDirectory.appending(path: "outside-target")
+        let tempDirectory = try getTempDirectory()
+        try FileManager.default.createSymbolicLink(
+            at: tempDirectory.appending(path: "mimetype"),
+            withDestinationURL: outsideTarget
+        )
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            with: ["mimetype": "attacker"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+
+        let extractedFile = try #require(await fileUtil.getFileFromZipFile(
+            from: zipFileURL,
+            fileNameToFind: "mimetype"
+        ))
+
+        #expect(!FileManager.default.fileExists(atPath: outsideTarget.path))
+        #expect(try isRegularFile(extractedFile))
+        #expect(try String(contentsOf: extractedFile, encoding: .utf8) == "attacker")
+    }
+
+    @Test
+    func getFileFromZipFile_doesNotWriteThroughSymlinkToExistingFileOutsideTempDirectory() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let outsideTarget = baseDirectory.appending(path: "outside-target")
+        try Data("original".utf8).write(to: outsideTarget)
+        let tempDirectory = try getTempDirectory()
+        try FileManager.default.createSymbolicLink(
+            at: tempDirectory.appending(path: "mimetype"),
+            withDestinationURL: outsideTarget
+        )
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            with: ["mimetype": "attacker"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+
+        let extractedFile = try #require(await fileUtil.getFileFromZipFile(
+            from: zipFileURL,
+            fileNameToFind: "mimetype"
+        ))
+
+        #expect(try String(contentsOf: outsideTarget, encoding: .utf8) == "original")
+        #expect(try isRegularFile(extractedFile))
+        #expect(try String(contentsOf: extractedFile, encoding: .utf8) == "attacker")
+    }
+
+    @Test
+    func getFileFromZipFile_extractsNestedEntryByFileName() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            with: ["META-INF/signatures0.p7s": "signature"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+        let tempDirectory = try getTempDirectory()
+
+        let extractedFile = try #require(await fileUtil.getFileFromZipFile(
+            from: zipFileURL,
+            fileNameToFind: "p7s"
+        ))
+
+        #expect(extractedFile.resolvedPath == tempDirectory.appending(path: "signatures0.p7s").resolvedPath)
+        #expect(try String(contentsOf: extractedFile, encoding: .utf8) == "signature")
+    }
+
+    @Test(arguments: ["p7s/..", "p7s/."])
+    func getFileFromZipFile_returnNilAndKeepsTempDirectoryWhenEntryHasNoUsableFileName(
+        entryPath: String
+    ) async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let tempDirectory = try getTempDirectory()
+        let sentinelFile = tempDirectory.appending(path: "sentinel")
+        try Data("keep".utf8).write(to: sentinelFile)
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            with: [entryPath: "attacker"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+
+        let extractedFile = try await fileUtil.getFileFromZipFile(from: zipFileURL, fileNameToFind: "p7s")
+
+        #expect(extractedFile == nil)
+        #expect(try String(contentsOf: sentinelFile, encoding: .utf8) == "keep")
+    }
+
+    @Test(arguments: ["p7s/..\u{0}", "p7s/.\u{0}"])
+    func getFileFromZipFile_keepsEntryWithTrailingNulByteInsideTempDirectory(entryPath: String) async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let tempDirectory = try getTempDirectory()
+        let sentinelFile = tempDirectory.appending(path: "sentinel")
+        try Data("keep".utf8).write(to: sentinelFile)
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            with: [entryPath: "attacker"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+
+        let extractedFile = try await fileUtil.getFileFromZipFile(from: zipFileURL, fileNameToFind: "p7s")
+
+        if let extractedFile {
+            #expect(extractedFile.deletingLastPathComponent().resolvedPath == tempDirectory.resolvedPath)
+        }
+        #expect(try String(contentsOf: sentinelFile, encoding: .utf8) == "keep")
+        let filesOutsideTempDirectory = try FileManager.default
+            .contentsOfDirectory(atPath: baseDirectory.path(percentEncoded: false))
+        #expect(filesOutsideTempDirectory == ["tmp"])
+    }
+
+    @Test
+    func getFileFromZipFile_skipsEntryWithUnusableFileNameAndReturnsNextMatch() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            withOrderedEntries: [
+                ("x/p7s/..", .file, Data("attacker".utf8)),
+                ("META-INF/signature.p7s", .file, Data("signature".utf8))
+            ],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+        let tempDirectory = try getTempDirectory()
+
+        let extractedFile = try #require(await fileUtil.getFileFromZipFile(
+            from: zipFileURL,
+            fileNameToFind: "p7s"
+        ))
+
+        #expect(extractedFile.resolvedPath == tempDirectory.appending(path: "signature.p7s").resolvedPath)
+        #expect(try String(contentsOf: extractedFile, encoding: .utf8) == "signature")
+    }
+
+    @Test
+    func getFileFromZipFile_replacesPreviouslyExtractedEntryWithSameName() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let firstZipURL = try TestContainerUtil.createMockContainer(
+            with: ["mimetype": "first"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: firstZipURL) }
+        let secondZipURL = try TestContainerUtil.createMockContainer(
+            with: ["mimetype": "second"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: secondZipURL) }
+        _ = try await fileUtil.getFileFromZipFile(from: firstZipURL, fileNameToFind: "mimetype")
+
+        let extractedFile = try #require(await fileUtil.getFileFromZipFile(
+            from: secondZipURL,
+            fileNameToFind: "mimetype"
+        ))
+
+        #expect(try String(contentsOf: extractedFile, encoding: .utf8) == "second")
+    }
+
+    @Test
+    func getFileFromZipFile_propagatesRemovalErrorOtherThanNoSuchFile() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        mockFileManager.removeItemHandler = { _ in throw CocoaError(.fileWriteNoPermission) }
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            with: ["mimetype": "content"],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+
+        await #expect(throws: CocoaError(.fileWriteNoPermission)) {
+            try await fileUtil.getFileFromZipFile(from: zipFileURL, fileNameToFind: "mimetype")
+        }
+    }
+
+    @Test
+    func getFileFromZipFile_skipsDirectoryEntryAndReturnsMatchingFile() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            withOrderedEntries: [
+                ("mimetype/", .directory, Data()),
+                ("nested/mimetype", .file, Data("content".utf8))
+            ],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+
+        let extractedFile = try #require(await fileUtil.getFileFromZipFile(
+            from: zipFileURL,
+            fileNameToFind: "mimetype"
+        ))
+
+        #expect(extractedFile.lastPathComponent == "mimetype")
+        #expect(try String(contentsOf: extractedFile, encoding: .utf8) == "content")
+    }
+
+    @Test
+    func getFileFromZipFile_returnNilWhenOnlySymlinkEntryMatches() async throws {
+        let baseDirectory = try useRealFileSystem()
+        defer { try? FileManager.default.removeItem(at: baseDirectory) }
+        let zipFileURL = try TestContainerUtil.createMockContainer(
+            withOrderedEntries: [("mimetype", .symlink, Data("target".utf8))],
+            containerExtension: "zip")
+        defer { try? FileManager.default.removeItem(at: zipFileURL) }
+
+        let extractedFile = try await fileUtil.getFileFromZipFile(from: zipFileURL, fileNameToFind: "mimetype")
+
+        #expect(extractedFile == nil)
+    }
+
     @Test
     func getValidPath_successWithAppContainerPath() async throws {
         let appContainerFileURL = URL(fileURLWithPath: "/var/mobile/Containers/Data/Application/mockFile.txt")
@@ -380,5 +640,33 @@ struct FileUtilTests {
         #expect(copied != source)
         #expect(copied.lastPathComponent == "notes.txt")
         #expect(try Data(contentsOf: copied) == contents)
+    }
+
+    private func useRealFileSystem() throws -> URL {
+        let baseDirectory = FileManager.default.temporaryDirectory
+            .appending(path: "FileUtilTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: baseDirectory, withIntermediateDirectories: true)
+
+        mockFileManager.temporaryDirectory = baseDirectory.appending(path: "tmp", directoryHint: .isDirectory)
+        mockFileManager.createDirectoryHandler = { url, _, _ in
+            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        }
+        mockFileManager.fileExistsHandler = { FileManager.default.fileExists(atPath: $0) }
+        mockFileManager.removeItemHandler = { try FileManager.default.removeItem(at: $0) }
+
+        return baseDirectory
+    }
+
+    private func getTempDirectory() throws -> URL {
+        try Directories.getTempDirectory(subfolder: CommonsLib.Constants.Folder.Temp, fileManager: mockFileManager)
+    }
+
+    private func traversalDepth(from directory: URL, to ancestor: URL) -> Int {
+        directory.standardizedFileURL.pathComponents.count - ancestor.standardizedFileURL.pathComponents.count
+    }
+
+    private func isRegularFile(_ url: URL) throws -> Bool {
+        let attributes = try FileManager.default.attributesOfItem(atPath: url.path(percentEncoded: false))
+        return attributes[.type] as? FileAttributeType == .typeRegular
     }
 }
