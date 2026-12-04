@@ -9,10 +9,10 @@ import UIKit
 /// Full Keyboard Access drives the UIKit focus system, not SwiftUI `@FocusState`. Reading focus via
 /// `.focusable()` breaks Space activation on buttons, so this modifier leaves the view untouched and
 /// matches the UIKit focused item's frame against the view's own frame instead.
-private struct KeyboardFocusIndicator: ViewModifier {
+private struct KeyboardFocusIndicator<IndicatorShape: InsettableShape>: ViewModifier {
     @AppTheme private var theme
 
-    let cornerRadius: CGFloat
+    let shape: IndicatorShape
 
     @State private var viewFrame: CGRect = .zero
     @State private var isKeyboardFocused = false
@@ -25,20 +25,23 @@ private struct KeyboardFocusIndicator: ViewModifier {
                 viewFrame = frame
             }
             .onReceive(NotificationCenter.default.publisher(for: UIFocusSystem.didUpdateNotification)) { notification in
-                isKeyboardFocused = KeyboardFocusIndicator.isFocused(frame: viewFrame, notification: notification)
+                isKeyboardFocused = KeyboardFocusMatcher.isFocused(frame: viewFrame, notification: notification)
             }
             .overlay {
-                RoundedRectangle(cornerRadius: cornerRadius)
+                shape
                     .strokeBorder(theme.onSurface, lineWidth: Dimensions.Height.SBorder)
                     .opacity(isKeyboardFocused ? 1 : 0)
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
     }
+}
 
+/// Matches the UIKit focus system's focused item to a SwiftUI view by frame.
+private enum KeyboardFocusMatcher {
     private static let frameTolerance: CGFloat = 4
 
-    private static func isFocused(frame: CGRect, notification: Notification) -> Bool {
+    static func isFocused(frame: CGRect, notification: Notification) -> Bool {
         guard
             let context = notification.userInfo?[UIFocusSystem.focusUpdateContextUserInfoKey] as? UIFocusUpdateContext,
             let item = context.nextFocusedItem,
@@ -74,7 +77,7 @@ private struct KeyboardFocusIndicator: ViewModifier {
 }
 
 extension View {
-    func keyboardFocusIndicator(cornerRadius: CGFloat) -> some View {
-        modifier(KeyboardFocusIndicator(cornerRadius: cornerRadius))
+    func keyboardFocusIndicator(in shape: some InsettableShape) -> some View {
+        modifier(KeyboardFocusIndicator(shape: shape))
     }
 }

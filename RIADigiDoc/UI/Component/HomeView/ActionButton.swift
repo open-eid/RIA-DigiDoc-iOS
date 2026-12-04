@@ -51,7 +51,7 @@ struct ActionButton: View {
             )
         }
         .buttonStyle(.plain)
-        .keyboardFocusIndicator(cornerRadius: Dimensions.Corner.MSCornerRadius)
+        .keyboardFocusIndicator(in: RoundedRectangle(cornerRadius: Dimensions.Corner.MSCornerRadius))
         .accessibilityLabel(titleAccessibility.isEmpty ? title : titleAccessibility)
     }
 }
