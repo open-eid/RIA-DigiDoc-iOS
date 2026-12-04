@@ -60,7 +60,6 @@ struct PrimaryButton: View {
                     )
             })
             .disabled(!isButtonEnabled)
-            .keyboardFocusIndicator(in: Capsule())
             .accessibilityFocused($isFocused)
             .onAppear {
                 Task {
