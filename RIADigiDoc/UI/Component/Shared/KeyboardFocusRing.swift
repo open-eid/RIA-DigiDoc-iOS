@@ -128,10 +128,14 @@ private final class PassthroughWindow: UIWindow {
     override func hitTest(_: CGPoint, with _: UIEvent?) -> UIView? { nil }
 }
 
-/// Two concentric strokes outside the focused frame: a background-coloured gap, then a label-coloured ring.
+/// Two concentric strokes on the focused frame's edge: a background-coloured band over the edge, then a
+/// label-coloured ring outside it.
 /// One of the two always contrasts with whatever is behind it, in light and dark mode.
 private final class FocusRingView: UIView {
-    private static let lineWidth: CGFloat = 2
+    /// The background-coloured band straddles the element's edge, covering the system's own focus cursor there.
+    private static let coverInset: CGFloat = 1
+    private static let coverWidth: CGFloat = 3
+    private static let ringWidth: CGFloat = 2
     private static let maxCornerRadius: CGFloat = 12
 
     private let gapLayer = CAShapeLayer()
@@ -143,7 +147,6 @@ private final class FocusRingView: UIView {
         isHidden = true
         for layer in [gapLayer, ringLayer] {
             layer.fillColor = UIColor.clear.cgColor
-            layer.lineWidth = Self.lineWidth
             self.layer.addSublayer(layer)
         }
     }
@@ -156,8 +159,11 @@ private final class FocusRingView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         let radius = min(Self.maxCornerRadius, bounds.height / 2)
-        gapLayer.path = path(outset: Self.lineWidth / 2, baseRadius: radius)
-        ringLayer.path = path(outset: Self.lineWidth * 1.5, baseRadius: radius)
+        let coverOuterEdge = Self.coverWidth - Self.coverInset
+        gapLayer.lineWidth = Self.coverWidth
+        gapLayer.path = path(outset: coverOuterEdge - Self.coverWidth / 2, baseRadius: radius)
+        ringLayer.lineWidth = Self.ringWidth
+        ringLayer.path = path(outset: coverOuterEdge + Self.ringWidth / 2, baseRadius: radius)
         gapLayer.strokeColor = UIColor.systemBackground.resolvedColor(with: traitCollection).cgColor
         ringLayer.strokeColor = UIColor.label.resolvedColor(with: traitCollection).cgColor
     }
@@ -171,11 +177,8 @@ private final class FocusRingView: UIView {
 }
 
 extension View {
-    /// Replaces the system keyboard focus effect with the app-wide outline. Apply once, at the root of the scene.
-    ///
-    /// The system effect is disabled so elements that already get a system halo don't show two outlines.
+    /// Starts the app-wide keyboard focus outline. Apply once, at the root of the scene.
     func keyboardFocusRing() -> some View {
-        focusEffectDisabled()
-            .onAppear { KeyboardFocusRing.shared.start() }
+        onAppear { KeyboardFocusRing.shared.start() }
     }
 }
