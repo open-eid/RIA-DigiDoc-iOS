@@ -171,8 +171,11 @@ private final class FocusRingView: UIView {
 }
 
 extension View {
-    /// Starts the app-wide keyboard focus outline. Apply once, at the root of the scene.
+    /// Replaces the system keyboard focus effect with the app-wide outline. Apply once, at the root of the scene.
+    ///
+    /// The system effect is disabled so elements that already get a system halo don't show two outlines.
     func keyboardFocusRing() -> some View {
-        onAppear { KeyboardFocusRing.shared.start() }
+        focusEffectDisabled()
+            .onAppear { KeyboardFocusRing.shared.start() }
     }
 }
