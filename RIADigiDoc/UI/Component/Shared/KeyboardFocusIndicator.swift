@@ -28,11 +28,19 @@ private struct KeyboardFocusIndicator<IndicatorShape: InsettableShape>: ViewModi
                 isKeyboardFocused = KeyboardFocusMatcher.isFocused(frame: viewFrame, notification: notification)
             }
             .overlay {
-                shape
-                    .strokeBorder(theme.onSurface, lineWidth: Dimensions.Height.SBorder)
-                    .opacity(isKeyboardFocused ? 1 : 0)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
+                // Drawn outside the view: a surface-coloured gap, then an onSurface ring, so the
+                // outline contrasts with the screen background whatever the view's own fill is.
+                ZStack {
+                    shape
+                        .inset(by: -Dimensions.Height.SBorder)
+                        .strokeBorder(theme.surface, lineWidth: Dimensions.Height.SBorder)
+                    shape
+                        .inset(by: -2 * Dimensions.Height.SBorder)
+                        .strokeBorder(theme.onSurface, lineWidth: Dimensions.Height.SBorder)
+                }
+                .opacity(isKeyboardFocused ? 1 : 0)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
             }
     }
 }
