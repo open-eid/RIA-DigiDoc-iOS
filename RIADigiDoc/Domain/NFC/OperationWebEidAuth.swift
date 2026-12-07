@@ -16,6 +16,7 @@ public struct WebEidAuthReturnData: Sendable {
     var authCert: Data
     var signingCert: Data
     var signatureArray: Data
+    var isPin2ChangeRequired: Bool = false
 }
 
 @MainActor
@@ -137,10 +138,13 @@ public class OperationWebEidAuth: NFCOperationBase, OperationWebEidAuthProtocol 
 
                 let signatureArray = try await cardCommands.authenticate(for: tbsHash, withPin1: pin1Number)
 
+                let isPin2ChangeRequired = await isPin2ChangeRequired(cardCommands)
+
                 returnData = WebEidAuthReturnData(
                     authCert: authCert,
                     signingCert: signerCert,
-                    signatureArray: signatureArray
+                    signatureArray: signatureArray,
+                    isPin2ChangeRequired: isPin2ChangeRequired
                 )
 
                 success()
@@ -205,6 +209,16 @@ public class OperationWebEidAuth: NFCOperationBase, OperationWebEidAuthProtocol 
     }
 
     // MARK: - Helpers
+
+    private func isPin2ChangeRequired(_ cardCommands: CardCommands) async -> Bool {
+        do {
+            let (_, pin2Active) = try await cardCommands.readCodeTryCounterRecord(.pin2)
+            return !pin2Active
+        } catch {
+            Self.logger().error("NFC: Unable to read PIN2 counter record: \(error.localizedDescription)")
+            return false
+        }
+    }
     private func resolveHashAlgorithm(from publicKey: SecKey) throws -> HashAlgorithm? {
         guard let attrs = SecKeyCopyAttributes(publicKey) as? [CFString: Any],
               let keyType = attrs[kSecAttrKeyType] as? String,
