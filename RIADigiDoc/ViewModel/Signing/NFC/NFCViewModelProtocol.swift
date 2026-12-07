@@ -34,6 +34,10 @@ public protocol NFCViewModelProtocol: Sendable {
     func retrieveTempCAN() async -> String?
     func clearTempCAN() async
 
+    func saveWebEidSigningCAN(_ can: String, signingCertBase64: String, requiresPasscode: Bool) async
+    func retrieveWebEidSigningCAN(signingCertBase64: String) async -> String?
+    func clearWebEidSigningCAN() async
+
     func getSigningCertificate() async -> String
     func setSigningCertificate(_ cert: String) async
 

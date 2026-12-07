@@ -21,6 +21,7 @@ struct NFCView: View {
     @State private var actionType: ActionType
     @State private var actionMethods: [ActionMethod]
     @State private var canNumber = ""
+    @State private var isCanLocked = false
     @State private var pinNumber = ""
     @State private var pinType: CodeType?
     @State private var rememberMe: Bool = true
@@ -163,6 +164,7 @@ struct NFCView: View {
                         await webEidViewModel.handleUserCancelled()
                     }
                     await viewModel.clearTempCAN()
+                    await viewModel.clearWebEidSigningCAN()
                     await webEidViewModel.setWebEidSessionActive(false)
 
                     dismiss()
@@ -293,6 +295,7 @@ struct NFCView: View {
                         showPinField: actionType != .myeid && actionType != .certificate,
                         isWebEidAuthenticating: isWebEidAuthenticating,
                         isWebEid: actionType.isWebEidFlow,
+                        isCanLocked: isCanLocked,
                     )
                 }
             }
@@ -343,6 +346,16 @@ struct NFCView: View {
                 canNumber = inputData.canNumber
                 rememberMe = inputData.rememberMe
 
+                if actionType == .signingWebEid, let signingCert = webEidViewModel.signRequest?.signingCertificate {
+                    let signingCertBase64 = (SecCertificateCopyData(signingCert) as Data).base64EncodedString()
+                    if let signingCan = await viewModel.retrieveWebEidSigningCAN(
+                        signingCertBase64: signingCertBase64
+                    ) {
+                        canNumber = signingCan
+                        isCanLocked = true
+                    }
+                }
+
             }
         }
         .onChange(of: viewModel.nfcErrorKey) { _, newKey in
@@ -361,6 +374,8 @@ struct NFCView: View {
         .onChange(of: viewModel.certMismatch) { _, mismatch in
             if mismatch {
                 canNumber = ""
+                isCanLocked = false
+                Task { await viewModel.clearWebEidSigningCAN() }
             }
             viewModel.certMismatch = false
         }
@@ -564,6 +579,11 @@ struct NFCView: View {
 
             let encodedCert = result.signingCert.base64EncodedString()
             await viewModel.setSigningCertificate(encodedCert)
+            await viewModel.saveWebEidSigningCAN(
+                canNumber,
+                signingCertBase64: encodedCert,
+                requiresPasscode: rememberMe
+            )
 
             await webEidViewModel.handleWebEidAuthResult(
                 authCert: result.authCert,
@@ -607,6 +627,11 @@ struct NFCView: View {
                     onErrorWebEid()
                     return
                 }
+                await viewModel.saveWebEidSigningCAN(
+                    canNumber,
+                    signingCertBase64: cachedCert,
+                    requiresPasscode: rememberMe
+                )
 
                 await webEidViewModel.handleWebEidCertificateResult(signingCert: certBytes)
                 onSuccessWebEid()
@@ -626,6 +651,11 @@ struct NFCView: View {
                     onErrorWebEid()
                     return
                 }
+                await viewModel.saveWebEidSigningCAN(
+                    canNumber,
+                    signingCertBase64: signCert,
+                    requiresPasscode: rememberMe
+                )
                 await webEidViewModel.handleWebEidCertificateResult(signingCert: certBytes)
                 onSuccessWebEid()
             }

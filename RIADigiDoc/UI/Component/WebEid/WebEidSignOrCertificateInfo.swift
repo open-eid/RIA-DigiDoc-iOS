@@ -91,6 +91,7 @@ struct WebEidSignOrCertificateInfo: View {
                 .font(typography.bodyLarge)
                 .foregroundStyle(theme.onSurfaceVariant)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, Dimensions.Padding.SPadding)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
