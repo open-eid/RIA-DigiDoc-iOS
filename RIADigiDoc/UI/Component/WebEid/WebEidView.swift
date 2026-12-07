@@ -71,6 +71,7 @@ struct WebEidView: View {
             if await viewModel.isWebEidSessionActive() {
                 await nfcViewModel.clearTempCAN()
             }
+            await nfcViewModel.clearWebEidSigningCAN()
             await viewModel.setWebEidSessionActive(true)
         }
     }
@@ -131,6 +132,7 @@ struct WebEidView: View {
                             isWebEidAuthenticating = false
                             Task {
                                 await nfcViewModel.clearTempCAN()
+                                await nfcViewModel.clearWebEidSigningCAN()
                                 await viewModel.setWebEidSessionActive(false)
                             }
                         },
