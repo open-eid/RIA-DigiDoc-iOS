@@ -22,15 +22,19 @@ public struct FileUtil: FileUtilProtocol, Loggable {
         fileNameToFind: String
     ) async throws -> URL? {
         let archive = try Archive(url: zipFileURL, accessMode: .read)
+        let tempDirectory = try await Directories
+            .getTempDirectory(subfolder: Constants.Folder.Temp, fileManager: fileManager)
+            .validURL(fileUtil: self)
 
-        if let entry = archive.first(where: { $0.path.contains(fileNameToFind) }) {
-            let extractedFile = try await Directories
-                .getTempDirectory(subfolder: Constants.Folder.Temp, fileManager: fileManager)
-                .validURL(fileUtil: self)
-                .appending(path: entry.path)
+        for entry in archive where entry.type == .file && entry.path.contains(fileNameToFind) {
+            guard let extractedFile = zipEntryDestination(for: entry.path, in: tempDirectory) else {
+                continue
+            }
 
-            if fileManager.fileExists(atPath: extractedFile.resolvedPath) {
+            do {
                 try fileManager.removeItem(at: extractedFile)
+            } catch CocoaError.fileNoSuchFile {
+                FileUtil.logger().debug("No previously extracted ZIP entry to remove")
             }
 
             _ = try archive.extract(entry, to: extractedFile)
@@ -39,6 +43,18 @@ public struct FileUtil: FileUtilProtocol, Loggable {
         }
 
         return nil
+    }
+
+    private func zipEntryDestination(for entryPath: String, in directory: URL) -> URL? {
+        let fileName = (entryPath as NSString).lastPathComponent
+        let destination = directory.appending(path: fileName, directoryHint: .notDirectory)
+
+        guard destination.isWithin(directory: directory) else {
+            FileUtil.logger().error("Skipped ZIP entry with an unusable file name")
+            return nil
+        }
+
+        return destination
     }
 
     public func fileExists(fileLocation: URL?) -> Bool {

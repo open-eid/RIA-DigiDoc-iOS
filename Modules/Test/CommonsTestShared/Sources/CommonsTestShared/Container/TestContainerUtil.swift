@@ -37,4 +37,26 @@ public struct TestContainerUtil {
 
         return zipURL
     }
+
+    public static func createMockContainer(
+        withOrderedEntries entries: [(path: String, type: Entry.EntryType, data: Data)],
+        containerExtension: String
+    ) throws -> URL {
+        let tempDirectory = try TestFileUtil.getTemporaryDirectory(subfolder: "TestContainers")
+        let zipURL = tempDirectory.appending(path: "\(UUID().uuidString).\(containerExtension)")
+
+        let archive = try Archive(url: zipURL, accessMode: .create)
+        for entry in entries {
+            try archive.addEntry(
+                with: entry.path,
+                type: entry.type,
+                uncompressedSize: Int64(entry.data.count),
+                provider: { position, size in
+                    entry.data.subdata(in: Int(position)..<Int(position) + size)
+                }
+            )
+        }
+
+        return zipURL
+    }
 }
