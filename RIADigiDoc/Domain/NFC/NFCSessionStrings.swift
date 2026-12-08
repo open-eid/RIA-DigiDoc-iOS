@@ -17,6 +17,7 @@ public struct NFCSessionStrings: Sendable {
     let courierCardErrorMessage: String
     let technicalErrorMessage: String
     let sessionErrorMessage: String
+    let cardNotSupportedErrorMessage: String
     let ocspTimeslotErrorMessage: String
     let certificateRevokedErrorMessage: String
     let tooManyRequestsErrorMessage: String

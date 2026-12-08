@@ -67,6 +67,7 @@ public struct NFCSessionStringsUtil {
         courierCardErrorMessage: String? = nil,
         technicalErrorMessage: String? = nil,
         sessionErrorMessage: String? = nil,
+        cardNotSupportedErrorMessage: String? = nil,
         ocspTimeslotErrorMessage: String? = nil,
         certificateRevokedErrorMessage: String? = nil,
         tooManyRequestsErrorMessage: String? = nil,
@@ -88,10 +89,9 @@ public struct NFCSessionStringsUtil {
                 "PIN verification error one",
                 [pinAction == .unblock ? CodeType.puk.name : pinName]
             ),
-            pinBlockedErrorMessage: pinBlockedErrorMessage ?? localize(
-                "PIN blocked",
-                [pinAction == .unblock ? CodeType.puk.name : pinName]
-            ),
+            pinBlockedErrorMessage: pinBlockedErrorMessage ?? (pinAction == nil
+                ? localize("PIN blocked go to My eID", [pinName])
+                : localize("PIN blocked", [pinAction == .unblock ? CodeType.puk.name : pinName])),
             pinLockedErrorMessage: pinLockedErrorMessage ?? {
                 switch pinName {
                 case CodeType.pin1.name: return localize("PIN1 locked", [])
@@ -103,6 +103,7 @@ public struct NFCSessionStringsUtil {
             courierCardErrorMessage: courierCardErrorMessage ?? localize("ID card courier must activate to sign", []),
             technicalErrorMessage: technicalErrorMessage ?? localize("NFC technical error", []),
             sessionErrorMessage: sessionErrorMessage ?? localize("NFC session error", []),
+            cardNotSupportedErrorMessage: cardNotSupportedErrorMessage ?? localize("NFC card not supported", []),
             ocspTimeslotErrorMessage: ocspTimeslotErrorMessage ?? localize("OCSP response not in valid time slot", []),
             certificateRevokedErrorMessage: certificateRevokedErrorMessage ?? localize(
                 "Certificate status revoked", []),

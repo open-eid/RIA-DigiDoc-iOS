@@ -1446,13 +1446,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please include correct country code"
+            "value" : "Enter the full phone number with the country code (372 or 370)."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telefoninumber peab sisaldama riigikoodi"
+            "value" : "Sisesta kogu telefoninumber koos riigikoodiga (372 või 370)."
           }
         }
       }
@@ -1619,6 +1619,78 @@
         }
       }
     },
+    "Crypto password error length" : {
+      "comment" : "Crypto password error length",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password must be 20 to 64 characters long."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parool peab olema 20 kuni 64 tähemärki pikk."
+          }
+        }
+      }
+    },
+    "Crypto password error lowercase" : {
+      "comment" : "Crypto password error lowercase",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add at least one lowercase letter."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisa vähemalt üks väiketäht."
+          }
+        }
+      }
+    },
+    "Crypto password error number" : {
+      "comment" : "Crypto password error number",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add at least one number."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisa vähemalt üks number."
+          }
+        }
+      }
+    },
+    "Crypto password error uppercase" : {
+      "comment" : "Crypto password error uppercase",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add at least one uppercase letter."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisa vähemalt üks suurtäht."
+          }
+        }
+      }
+    },
     "Crypto password field label" : {
       "comment" : "Password dialog — password field label",
       "extractionState" : "manual",
@@ -1752,13 +1824,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwords do not match"
+            "value" : "Passwords do not match. Enter the same password in both fields."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paroolid ei kattu"
+            "value" : "Paroolid ei kattu. Sisesta mõlemale väljale sama parool."
           }
         }
       }
@@ -1914,13 +1986,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wrong password"
+            "value" : "Wrong password. Check upper- and lowercase letters."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vale parool"
+            "value" : "Vale parool. Kontrolli suur- ja väiketähti."
           }
         }
       }
@@ -2418,13 +2490,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your Smart-ID transaction has expired or user account not found"
+            "value" : "Your Smart-ID transaction has expired or user account not found. Check the personal code and that your Smart-ID account is active, then try again."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sinu Smart-ID toiming aegus või kontot ei leitud"
+            "value" : "Sinu Smart-ID toiming aegus või kontot ei leitud. Kontrolli isikukoodi ja et sinu Smart-ID konto on aktiivne, ning proovi uuesti."
           }
         }
       }
@@ -3390,13 +3462,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid country code"
+            "value" : "Invalid country code. Use 372 (Estonia) or 370 (Lithuania)."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vigane riigikood"
+            "value" : "Vigane riigikood. Kasuta riigikoodi 372 (Eesti) või 370 (Leedu)."
           }
         }
       }
@@ -3426,13 +3498,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Personal code is not valid"
+            "value" : "Personal code is not valid. Check all 11 digits."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Isikukood pole korrektne"
+            "value" : "Isikukood pole korrektne. Kontrolli kõiki 11 numbrit."
           }
         }
       }
@@ -3444,13 +3516,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phone number is not valid"
+            "value" : "Phone number is too short. Enter the full number with the country code."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telefoninumber pole korrektne"
+            "value" : "Telefoninumber on liiga lühike. Sisesta kogu number koos riigikoodiga."
           }
         }
       }
@@ -3551,6 +3623,24 @@
         }
       }
     },
+    "Invalid Latvian personal code" : {
+      "comment" : "Smart-ID personal code error when Latvia is selected",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal code is not valid. Enter it as 6 digits, a hyphen and 5 digits."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isikukood pole korrektne. Sisesta see kujul 6 numbrit, sidekriips ja 5 numbrit."
+          }
+        }
+      }
+    },
     "Invalid Web eID request" : {
       "comment" : "WebEid invalid request error message",
       "extractionState" : "manual",
@@ -3558,13 +3648,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid Web eID request"
+            "value" : "Invalid Web eID request. Start the authentication or signing again on the website."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vigane Web eID päring"
+            "value" : "Vigane Web eID päring. Alusta autentimist või allkirjastamist veebilehel uuesti."
           }
         }
       }
@@ -5467,13 +5557,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Min 1, max 65535"
+            "value" : "Enter a port number from 1 to 65535."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Min 1, max 65535"
+            "value" : "Sisesta pordi number vahemikus 1 kuni 65535."
           }
         }
       }
@@ -6197,6 +6287,24 @@
         }
       }
     },
+    "NFC card not supported" : {
+      "comment" : "NFC card not supported",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card not supported. Use an Estonian ID-card, residence permit card or digital ID."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaarti ei toetata. Kasuta Eesti ID-kaarti, elamisloakaarti või digi-ID-d."
+          }
+        }
+      }
+    },
     "NFC certificate mismatch error" : {
       "comment" : "NFC certificate mismatch error message",
       "extractionState" : "manual",
@@ -6258,13 +6366,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "NFC connection lost"
+            "value" : "NFC connection lost. Hold the ID-card against the back of the phone and keep it still until reading is complete."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontaktivaba ühendust ei saa luua"
+            "value" : "Kontaktivaba ühendus katkes. Hoia ID-kaarti vastu telefoni tagakülge ja ära liiguta seda enne lugemise lõppu."
           }
         }
       }
@@ -6330,13 +6438,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "User is not a mobile-ID client"
+            "value" : "User is not a mobile-ID client. Check the phone number and personal code."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kasutaja ei ole mobiil-ID klient"
+            "value" : "Kasutaja ei ole mobiil-ID klient. Kontrolli telefoninumbrit ja isikukoodi."
           }
         }
       }
@@ -6563,13 +6671,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Person or company does not own a valid certificate. It is necessary to have a valid certificate for encryption"
+            "value" : "Person or company does not own a valid certificate. It is necessary to have a valid certificate for encryption. Check the personal code, registry code or name and try again."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Isikul või asutusel puudub kehtiv sertifikaat. Krüpteerimiseks on vaja kehtivat sertifikaati"
+            "value" : "Isikul või asutusel puudub kehtiv sertifikaat. Krüpteerimiseks on vaja kehtivat sertifikaati. Kontrolli isikukoodi, registrikoodi või nime ja proovi uuesti."
           }
         }
       }
@@ -6599,13 +6707,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Personal code is not valid."
+            "value" : "Personal code is not valid. Check all 11 digits."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Isikukood pole korrektne."
+            "value" : "Isikukood pole korrektne. Kontrolli kõiki 11 numbrit."
           }
         }
       }
@@ -6617,13 +6725,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phone is not in coverage area"
+            "value" : "Phone is not in coverage area. Move to a place with better coverage and try again."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telefon ei ole levis"
+            "value" : "Telefon ei ole levis. Liigu kohta, kus on parem levi, ja proovi uuesti."
           }
         }
       }
@@ -6642,6 +6750,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ on blokeeritud, kuna %1$@-koodi on sisestatud 3 korda valesti."
+          }
+        }
+      }
+    },
+    "PIN blocked go to My eID" : {
+      "comment" : "PIN blocked during signing/decryption/authentication. %1$@ = PIN1 or PIN2",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ blocked. Go to My eID to unblock it."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ on lukus. Mine Minu eID, et avada."
           }
         }
       }
@@ -6718,6 +6844,24 @@
         }
       }
     },
+    "PIN digits only" : {
+      "comment" : "PIN digits only. %1$@ = PIN1, PIN2 or PUK",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ code can only contain digits."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@-kood võib sisaldada ainult numbreid."
+          }
+        }
+      }
+    },
     "PIN guideline title" : {
       "comment" : "My eID PIN changing or unlocking guideline title",
       "extractionState" : "manual",
@@ -6761,13 +6905,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New %1$@ code can't be your date of birth"
+            "value" : "New %1$@ code can't be part of your date of birth, such as your birth year or birthday."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uus %1$@-kood ei saa olla sinu sünnikuupäev"
+            "value" : "Uus %1$@-kood ei saa olla osa sinu sünnikuupäevast, näiteks sünniaasta või sünnipäev."
           }
         }
       }
@@ -6779,13 +6923,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New %1$@ code can't be part of your personal code"
+            "value" : "New %1$@ code can't be part of your personal code. Choose digits that don't appear in this order in your personal code."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uus %1$@-kood ei saa olla osa sinu isikukoodist"
+            "value" : "Uus %1$@-kood ei saa olla osa sinu isikukoodist. Vali numbrid, mis ei esine sinu isikukoodis selles järjekorras."
+          }
+        }
+      }
+    },
+    "PIN rejected by card" : {
+      "comment" : "Card rejected the new PIN. %1$@ = PIN1, PIN2",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ID-card did not accept the new %1$@ code. Choose a different code that is not the same as the current one."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID-kaart ei aktsepteerinud uut %1$@-koodi. Vali teistsugune kood, mis ei ole sama mis praegune."
           }
         }
       }
@@ -6797,13 +6959,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New %1$@ codes must match"
+            "value" : "New %1$@ codes do not match. Re-enter the code from the previous step."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uued %1$@-koodid peavad olema samad"
+            "value" : "Uued %1$@-koodid ei kattu. Sisesta uuesti eelmises sammus sisestatud kood."
           }
         }
       }
@@ -6815,13 +6977,49 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New %1$@ code can't be so easy"
+            "value" : "New %1$@ code is too easy to guess. Don't use the same digit or digits in a row, like 1111, 1234 or 4321."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uus %1$@-kood ei saa olla nii lihtne"
+            "value" : "Uus %1$@-kood on liiga lihtne. Ära kasuta ühte korduvat numbrit ega järjestikuseid numbreid, näiteks 1111, 1234 või 4321."
+          }
+        }
+      }
+    },
+    "PIN too long" : {
+      "comment" : "PIN too long. %1$@ = PIN1, PIN2 or PUK",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ code is too long."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@-kood on liiga pikk."
+          }
+        }
+      }
+    },
+    "PIN too short" : {
+      "comment" : "PIN too short. %1$@ = PIN1, PIN2 or PUK",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ code is too short."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@-kood on liiga lühike."
           }
         }
       }
@@ -8807,13 +9005,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SIM error"
+            "value" : "SIM error. Contact your mobile network operator."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SIM-kaardi viga"
+            "value" : "SIM-kaardi viga. Võta ühendust oma mobiilioperaatoriga."
           }
         }
       }
@@ -9023,13 +9221,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error: an incorrect control code was chosen"
+            "value" : "Wrong control code. Try again and choose the code shown in RIA DigiDoc."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viga: valiti vale kontrollkood"
+            "value" : "Vale kontrollkood. Proovi uuesti ja vali RIA DigiDocis kuvatud kood."
           }
         }
       }
@@ -9521,13 +9719,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wrong CAN number"
+            "value" : "Wrong CAN number. Check the 6 digits under the document photo."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vale CAN number"
+            "value" : "Vale CAN number. Kontrolli dokumendi foto all olevat 6-kohalist numbrit."
           }
         }
       }

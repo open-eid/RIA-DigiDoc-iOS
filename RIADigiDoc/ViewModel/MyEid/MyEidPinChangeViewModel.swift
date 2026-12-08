@@ -86,8 +86,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
             advance()
         case .confirm:
             guard verifyRepeatedCode() else {
-                handleConfirmStepError()
-                clearPinCodes()
+                handleConfirmStepError(isSubmitted: true)
                 input = ""
                 return
             }
@@ -125,11 +124,16 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
         resetErrors()
     }
 
-    func handleConfirmStepError() {
-        if step == .confirm && !verifyRepeatedCode() && !isSuccess {
+    func handleConfirmStepError(isSubmitted: Bool = false) {
+        guard step == .confirm, !isSuccess, !verifyRepeatedCode() else {
+            resetInputError()
+            return
+        }
+
+        if isSubmitted || input.utf8.count >= (newCode?.count ?? 0) {
             inputErrorMessage = "PIN repeat error"
             inputErrorMessageExtraArguments = [codeType.name]
-        } else {
+        } else if !input.isEmpty {
             resetInputError()
         }
     }
@@ -202,6 +206,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
     }
 
     private func setNewCode(_ code: String) {
+        newCode?.resetAllBytes()
         newCode = Array(code.utf8)
         input = ""
     }
@@ -251,7 +256,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
                 MyEidPinChangeViewModel.logger().error("IdCardInternalError: \(idCardError)")
                 handleIdCardError(idCardError, pinType: codeType)
             } else if let nfcIdCardError = error as? nfclib.IdCardInternalError {
-                handleIdCardError(IdCardError(nfcIdCardError.getIdCardError()), pinType: codeType)
+                handleIdCardError(IdCardError(internalError: nfcIdCardError), pinType: codeType)
             } else if let idCardError = error as? IdCardError {
                 MyEidPinChangeViewModel.logger().error("IdCardError: \(idCardError)")
                 handleIdCardError(idCardError, pinType: codeType)
@@ -274,6 +279,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
         case .cancelledByUser:
             errorMessage = nil
             errorMessageExtraArguments = []
+            resetToCurrentPinEntryStep()
         case .wrongCAN:
             errorMessage = "Wrong CAN"
             errorMessageExtraArguments = []
@@ -303,11 +309,14 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
                 )
             }
         case .invalidNewPIN:
-            errorMessage = "PIN too easy"
+            errorMessage = "PIN rejected by card"
             errorMessageExtraArguments = [pinType.name]
             resetToCurrentPinEntryStep()
         case .sessionError:
             errorMessage = "General error"
+            errorMessageExtraArguments = []
+        case .cardNotSupported:
+            errorMessage = "NFC card not supported"
             errorMessageExtraArguments = []
         default:
             resetInputError()
@@ -320,8 +329,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
     private func resetToCurrentPinEntryStep() {
         stepIndex = 0
         step = steps[0]
-        currentCode = nil
-        newCode = nil
+        clearPinCodes()
         input = ""
     }
 

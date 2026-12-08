@@ -33,7 +33,7 @@ struct EncryptRecipientViewModelTests {
         await viewModel.loadRecipients()
 
         #expect(viewModel.recipients.isEmpty)
-        #expect(viewModel.errorMessage?.key == "No Internet connection")
+        #expect(viewModel.errorMessage == nil)
         #expect(viewModel.emptyStateMessageKey == "No Internet connection")
     }
 
@@ -47,7 +47,7 @@ struct EncryptRecipientViewModelTests {
         await viewModel.loadRecipients()
 
         #expect(viewModel.recipients.isEmpty)
-        #expect(viewModel.errorMessage?.key == "Person or company does not own a valid certificate")
+        #expect(viewModel.errorMessage == nil)
         #expect(viewModel.emptyStateMessageKey == "Person or company does not own a valid certificate")
     }
 
@@ -65,6 +65,35 @@ struct EncryptRecipientViewModelTests {
         #expect(viewModel.recipients.count == 1)
         #expect(viewModel.errorMessage == nil)
         #expect(viewModel.emptyStateMessageKey == nil)
+    }
+
+    @Test
+    func loadRecipients_showsTooManyResultsInlineWithoutToast() async {
+        mockOpenLdap.searchHandler = { _ in
+            OpenLdapSearchResult(addressees: [], tooManyResults: true, isNetworkError: false)
+        }
+
+        viewModel.searchText = "Mari"
+        await viewModel.loadRecipients()
+
+        #expect(viewModel.recipients.isEmpty)
+        #expect(viewModel.emptyStateMessageKey == "Too many results")
+        #expect(viewModel.errorMessage == nil)
+    }
+
+    @Test
+    func loadRecipients_ignoresResultForAnOutdatedQuery() async {
+        let viewModel = self.viewModel
+        mockOpenLdap.searchHandler = { _ in
+            await MainActor.run { viewModel.searchText = "38001085718" }
+            return OpenLdapSearchResult(addressees: [], tooManyResults: true, isNetworkError: false)
+        }
+
+        viewModel.searchText = "Mari"
+        await viewModel.loadRecipients()
+
+        #expect(viewModel.emptyStateMessageKey == nil)
+        #expect(viewModel.recipients.isEmpty)
     }
 
     @Test

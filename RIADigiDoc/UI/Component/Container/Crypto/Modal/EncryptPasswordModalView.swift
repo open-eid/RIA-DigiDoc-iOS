@@ -25,16 +25,26 @@ struct EncryptPasswordModalView: View {
     private var passwordTitle: String { languageSettings.localized("Crypto password field label") }
     private var repeatTitle: String { languageSettings.localized("Crypto password repeat label") }
 
-    private var isPasswordValid: Bool {
-        let len = password.count
-        return len >= 20 && len <= 64
-            && password.contains(where: { $0.isNumber })
-            && password.contains(where: { $0.isUppercase })
-            && password.contains(where: { $0.isLowercase })
+    private var unmetRequirements: [PasswordRequirement] {
+        PasswordRequirement.allCases.filter { !$0.isMet(by: password) }
     }
 
-    private var showPasswordError: Bool { !password.isEmpty && !isPasswordValid }
-    private var showRepeatError: Bool { !repeatPassword.isEmpty && repeatPassword != password }
+    private var isPasswordValid: Bool { unmetRequirements.isEmpty }
+
+    private var showPasswordError: Bool {
+        !password.isEmpty && !isPasswordValid
+            && (focusedField != passwordFieldId || password.count >= PasswordRequirement.minimumLength)
+    }
+
+    private var passwordErrorText: String {
+        unmetRequirements.map { languageSettings.localized($0.errorKey) }.joined(separator: " ")
+    }
+
+    private var showRepeatError: Bool {
+        !repeatPassword.isEmpty && repeatPassword != password
+            && (focusedField != repeatPasswordFieldId || repeatPassword.count >= password.count
+                || !password.hasPrefix(repeatPassword))
+    }
 
     var body: some View {
         PasswordModalCard {
@@ -107,16 +117,9 @@ struct EncryptPasswordModalView: View {
         )
     }
 
-    private static let requirementKeys = [
-        "Crypto password length requirement",
-        "Crypto password number requirement",
-        "Crypto password uppercase requirement",
-        "Crypto password lowercase requirement"
-    ]
-
     private var requirementsAccessibilityLabel: String {
         ([languageSettings.localized("Password requirements")]
-         + EncryptPasswordModalView.requirementKeys.map { languageSettings.localized($0) })
+         + PasswordRequirement.allCases.map { languageSettings.localized($0.descriptionKey) })
             .joined(separator: ". ")
             .replacing(
                 "–",
@@ -132,6 +135,7 @@ struct EncryptPasswordModalView: View {
                 text: $password,
                 isSecure: true,
                 isError: showPasswordError,
+                errorText: showPasswordError ? passwordErrorText : "",
                 submitLabel: .next,
                 identifier: passwordFieldId,
                 sortPriority: 0,
@@ -139,8 +143,8 @@ struct EncryptPasswordModalView: View {
                 nextFocus: repeatPasswordFieldId
             )
             VStack(alignment: .leading, spacing: Dimensions.Padding.ZeroPadding) {
-                ForEach(EncryptPasswordModalView.requirementKeys, id: \.self) { key in
-                    requirementRow(key)
+                ForEach(PasswordRequirement.allCases, id: \.self) { requirement in
+                    requirementRow(requirement)
                 }
             }
             .accessibilityElement(children: .combine)
@@ -166,10 +170,11 @@ struct EncryptPasswordModalView: View {
         )
     }
 
-    private func requirementRow(_ key: String) -> some View {
-        Text(verbatim: "• \(languageSettings.localized(key))")
+    private func requirementRow(_ requirement: PasswordRequirement) -> some View {
+        let isUnmet = showPasswordError && unmetRequirements.contains(requirement)
+        return Text(verbatim: "• \(languageSettings.localized(requirement.descriptionKey))")
             .font(typography.labelMedium)
-            .foregroundStyle(showPasswordError ? theme.error : theme.onSecondaryContainer)
+            .foregroundStyle(isUnmet ? theme.error : theme.onSecondaryContainer)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

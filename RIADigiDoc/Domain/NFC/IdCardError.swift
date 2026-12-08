@@ -11,6 +11,7 @@ public enum IdCardError: Error {
     case sessionError
     case pinLocked
     case notActivated
+    case cardNotSupported
 }
 
 extension IdCardError {
@@ -22,6 +23,14 @@ extension IdCardError {
         case .sessionError: self = .sessionError
         case .notActivated: self = .notActivated
         @unknown default: self = .sessionError
+        }
+    }
+
+    public init(internalError: nfclib.IdCardInternalError) {
+        if case .cardNotSupported = internalError {
+            self = .cardNotSupported
+        } else {
+            self = IdCardError(internalError.getIdCardError())
         }
     }
 }
