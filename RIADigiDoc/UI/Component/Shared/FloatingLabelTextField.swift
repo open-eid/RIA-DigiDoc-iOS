@@ -6,7 +6,6 @@ import FactoryKit
 
 struct FloatingLabelTextField: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
-    @Environment(\.sizeCategory) private var sizeCategory
     @AppTheme private var theme
     @AppTypography private var typography
     @Environment(LanguageSettings.self) private var languageSettings
@@ -16,6 +15,8 @@ struct FloatingLabelTextField: View {
     @State private var selection: TextSelection?
 
     @State private var floatingLabelHeight: CGFloat = 0
+    @ScaledMetric(relativeTo: .callout) private var labelLineHeight: CGFloat =
+        FontTypography.bodySmallSize * Dimensions.TextField.lineHeightMultiplier
 
     // MARK: - Parameters
     let title: String
@@ -34,6 +35,7 @@ struct FloatingLabelTextField: View {
     let sortPriority: Double
     let spellOutCharacters: Bool
     let showBorder: Bool
+    let labelBackground: Color?
     let accessibilityHint: String
     let textContentType: UITextContentType?
     let sharedFocus: FocusState<String?>.Binding?
@@ -57,6 +59,7 @@ struct FloatingLabelTextField: View {
         sortPriority: Double = 0,
         spellOutCharacters: Bool = false,
         showBorder: Bool = true,
+        labelBackground: Color? = nil,
         accessibilityHint: String = "",
         textContentType: UITextContentType? = nil,
         sharedFocus: FocusState<String?>.Binding? = nil,
@@ -79,6 +82,7 @@ struct FloatingLabelTextField: View {
         self.sortPriority = sortPriority
         self.spellOutCharacters = spellOutCharacters
         self.showBorder = showBorder
+        self.labelBackground = labelBackground
         self.accessibilityHint = accessibilityHint
         self.textContentType = textContentType
         self.sharedFocus = sharedFocus
@@ -97,20 +101,24 @@ struct FloatingLabelTextField: View {
 
     // MARK: - Computed properties
 
-    private var labelHeight: CGFloat {
-        FontTypography.bodySmallSize * Dimensions.TextField.lineHeightMultiplier
+    private var floatedContentTopPadding: CGFloat {
+        guard shouldFloatLabel else { return 0 }
+        return max(
+            floatingLabelHeight - labelLineHeight / 2 - Dimensions.Padding.MSPadding + Dimensions.Padding.XXSPadding,
+            Dimensions.Padding.XXSPadding
+        )
     }
 
-    private var textFieldTopPadding: CGFloat {
-        guard shouldFloatLabel else { return 0 }
-        let baseValue = floatingLabelHeight * Dimensions.TextField.paddingMultiplier
-        return sizeCategory.isAccessibilityCategory ?
-        floatingLabelHeight * Dimensions.TextField.accessibilityPaddingMultiplier :
-        baseValue
+    private var hasDistinctPlaceholder: Bool {
+        !placeholder.isEmpty && placeholder != title
     }
 
     private var shouldFloatLabel: Bool {
-        !title.isEmpty && !text.isEmpty && isFocused
+        !title.isEmpty && (!text.isEmpty || (isFocused && hasDistinctPlaceholder))
+    }
+
+    private var promptText: String {
+        shouldFloatLabel || title.isEmpty ? placeholder : title
     }
 
     // Dont show password saving options
@@ -215,7 +223,7 @@ struct FloatingLabelTextField: View {
 
     @ViewBuilder
     private var mainContainer: some View {
-        ZStack {
+        ZStack(alignment: .topLeading) {
             if isDropdown {
                 dropdownButton
             } else {
@@ -250,10 +258,7 @@ struct FloatingLabelTextField: View {
                     dropdownArrowIcon
                 }
                 .padding(.top,
-                    shouldFloatLabel ? max(
-                        floatingLabelHeight / 2 - Dimensions.Padding.XXSPadding,
-                        Dimensions.Padding.XXSPadding
-                    ) : 0
+                    floatedContentTopPadding
                 )
                 .padding(.horizontal, Dimensions.Padding.SPadding)
                 .padding(.vertical, Dimensions.Padding.MSPadding)
@@ -286,10 +291,7 @@ struct FloatingLabelTextField: View {
             trailingIcon
         }
         .padding(.top,
-            shouldFloatLabel ? max(
-                floatingLabelHeight / 2 - Dimensions.Padding.XXSPadding,
-                Dimensions.Padding.XXSPadding
-            ) : 0
+            floatedContentTopPadding
         )
         .padding(.horizontal, Dimensions.Padding.SPadding)
         .padding(.vertical, Dimensions.Padding.MSPadding)
@@ -312,7 +314,7 @@ struct FloatingLabelTextField: View {
                 SecureField(
                     placeholder,
                     text: $text,
-                    prompt: Text(verbatim: placeholder)
+                    prompt: Text(verbatim: promptText)
                         .foregroundStyle(theme.onSurfaceVariant)
                 )
                 .textFieldModifiers(
@@ -333,7 +335,7 @@ struct FloatingLabelTextField: View {
                 TextField(
                     placeholder,
                     text: $text,
-                    prompt: Text(verbatim: placeholder)
+                    prompt: Text(verbatim: promptText)
                         .foregroundStyle(theme.onSurfaceVariant)
                 )
                 .textFieldModifiers(
@@ -492,7 +494,7 @@ struct FloatingLabelTextField: View {
                 .foregroundStyle(titleColor)
                 .background(
                     Rectangle()
-                        .fill(theme.surface)
+                        .fill(labelBackground ?? theme.surface)
                         .padding(.horizontal, -Dimensions.Padding.XXSPadding)
                         .opacity(shouldFloatLabel ? 1 : 0)
                 )
@@ -506,11 +508,7 @@ struct FloatingLabelTextField: View {
                         }
                     }
                 )
-                .offset(
-                    y: shouldFloatLabel ?
-                    -(Dimensions.Padding.MSPadding + textFieldTopPadding + labelHeight / 2) :
-                        0
-                )
+                .offset(y: shouldFloatLabel ? -labelLineHeight / 2 : 0)
                 .animation(
                     .easeInOut(
                         duration: Dimensions.Duration.focusAnimation
@@ -520,7 +518,7 @@ struct FloatingLabelTextField: View {
 
             Spacer()
         }
-        .padding(.leading, Dimensions.Padding.SPadding)
+        .padding(.horizontal, Dimensions.Padding.SPadding)
         .allowsHitTesting(false)
     }
 }
