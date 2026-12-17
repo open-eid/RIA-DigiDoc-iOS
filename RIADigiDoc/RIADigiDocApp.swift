@@ -199,6 +199,7 @@ struct RIADigiDocApp: App, Loggable {
                 }
             }
             .hideSensitiveContent()
+            .keyboardFocusRing()
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {
                     onScenePhaseActive()
