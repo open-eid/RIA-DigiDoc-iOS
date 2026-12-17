@@ -155,7 +155,7 @@ struct ActionInputScreen<Content: View>: View {
                                                 .font(typography.bodyLarge)
                                                 .foregroundStyle(theme.onSurface)
                                                 .accessibilityLabel(Text(verbatim:
-                                                    "\(selectedActionMethodLabel) \(selectedSigningMethodText)")
+                                                    "\(selectedActionMethodLabel), \(selectedSigningMethodText)")
                                                 )
                                             Spacer()
                                             Image("ic_m3_arrow_right_48pt_wght400")
@@ -174,7 +174,7 @@ struct ActionInputScreen<Content: View>: View {
                                         .font(typography.bodyLarge)
                                         .foregroundStyle(theme.onSurface)
                                         .accessibilityLabel(
-                                            Text(verbatim: "\(selectedActionMethodLabel) \(selectedSigningMethodText)")
+                                            Text(verbatim: "\(selectedActionMethodLabel), \(selectedSigningMethodText)")
                                         )
                                 }
                             }
