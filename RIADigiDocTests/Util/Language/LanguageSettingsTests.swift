@@ -54,6 +54,38 @@ struct LanguageSettingsTests {
     }
 
     @Test(arguments: ["en", "et"])
+    func localized_fillsEveryThemeInstructionPlaceholderWithItsUiLabel(languageCode: String) async throws {
+        let labelKeys = [
+            "Settings",
+            "Main settings menu appearance",
+            "Main settings theme system",
+            "Main settings theme light",
+            "Main settings theme dark"
+        ]
+
+        mockDataStore.getSelectedLanguageHandler = { languageCode }
+        await languageSettings.setSelectedLanguage(newLanguageCode: languageCode)
+
+        var labels: [String] = []
+        for key in labelKeys {
+            labels.append(await languageSettings.localized(key))
+        }
+        if languageCode == "et" {
+            for (key, label) in zip(labelKeys, labels) {
+                #expect(label != key, "'\(key)' has no Estonian translation")
+            }
+        }
+
+        let result = await languageSettings.localized("Main accessibility app settings theme", labels)
+
+        #expect(result != "Main accessibility app settings theme")
+        #expect(!result.contains("%"))
+        for label in labels {
+            #expect(result.contains(label), "'\(label)' is not in the \(languageCode) theme instructions")
+        }
+    }
+
+    @Test(arguments: ["en", "et"])
     func localized_resolvesEveryInfoLinkKeyToWebUrl(languageCode: String) async throws {
         let infoLinkKeys = [
             "ID card courier activate URL",
