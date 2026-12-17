@@ -24,8 +24,12 @@ struct BottomSheet: View {
                         .scaledToFit()
                         .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                         .foregroundStyle(theme.onSurface)
-                        .accessibilityLabel(languageSettings.localized("Close"))
                 })
+                .accessibilityLabel(languageSettings.localized("Close menu"))
+                .accessibilityInputLabels([
+                    languageSettings.localized("Close menu"),
+                    languageSettings.localized("Close")
+                ])
             }
             .padding(Dimensions.Padding.SPadding)
 
@@ -105,9 +109,23 @@ struct BottomSheetViewModifier: ViewModifier {
                                 }
                         }
                     )
+                    .frame(maxHeight: .infinity)
+                    .overlay(alignment: .top) { DragIndicator() }
                     .presentationDetents([.height(contentHeight)])
-                    .presentationDragIndicator(.visible)
+                    .presentationDragIndicator(.hidden)
             }
+    }
+}
+
+private struct DragIndicator: View {
+    @AppTheme private var theme
+
+    var body: some View {
+        Capsule()
+            .fill(theme.onSurfaceVariant.opacity(Dimensions.DragIndicator.opacity))
+            .frame(width: Dimensions.DragIndicator.width, height: Dimensions.DragIndicator.height)
+            .padding(.top, Dimensions.DragIndicator.topPadding)
+            .accessibilityHidden(true)
     }
 }
 

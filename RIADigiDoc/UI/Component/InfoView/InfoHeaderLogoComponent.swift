@@ -11,26 +11,25 @@ struct InfoHeaderLogoComponent: View {
 
     var body: some View {
         VStack {
-            Image("eesti_flag")
+            logo(image: "eesti_flag", text: languageSettings.localized("Main about 1 logo text"))
+            logo(image: "eu_flag", text: languageSettings.localized("Main about 2 logo text"))
+        }
+    }
+
+    private func logo(image: String, text: String) -> some View {
+        VStack {
+            Image(image)
                 .resizable()
                 .scaledToFit()
                 .frame(height: Dimensions.Icon.IconSizeM)
-                .accessibilityLabel(languageSettings.localized("Main about 1 logo text"))
 
-            Text(languageSettings.localized("Main about 1 logo text"))
-                .font(typography.labelSmall)
-                .multilineTextAlignment(.center)
-
-            Image("eu_flag")
-                .resizable()
-                .scaledToFit()
-                .frame(height: Dimensions.Icon.IconSizeM)
-                .accessibilityLabel(languageSettings.localized("Main about 2 logo text"))
-
-            Text(languageSettings.localized("Main about 2 logo text"))
+            Text(text)
                 .font(typography.labelSmall)
                 .multilineTextAlignment(.center)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(text)
+        .accessibilityAddTraits(.isImage)
     }
 }
 

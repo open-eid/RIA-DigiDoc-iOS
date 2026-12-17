@@ -22,20 +22,22 @@ struct LaunchScreenView: View {
         ZStack {
             AppColors.initialLaunchScreenBackground.ignoresSafeArea()
             VStack(spacing: Dimensions.Padding.ZeroPadding) {
-                Image("image_eesti_shield")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: Dimensions.Icon.IconSizeXXL)
-                    .accessibilityLabel(appName.lowercased())
+                VStack(spacing: Dimensions.Padding.ZeroPadding) {
+                    Image("image_eesti_shield")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: Dimensions.Icon.IconSizeXXL)
 
-                Text(appName.uppercased())
-                    .font(typography.headlineMedium)
-                    .foregroundStyle(Color.white)
-                    .accessibilityLabel(appName.lowercased())
-                    .scaleEffect(
-                        x: Dimensions.Scaling.SmallScaling,
-                        y: Dimensions.Scaling.DefaultScaling
-                    )
+                    Text(appName.uppercased())
+                        .font(typography.headlineMedium)
+                        .foregroundStyle(Color.white)
+                        .scaleEffect(
+                            x: Dimensions.Scaling.SmallScaling,
+                            y: Dimensions.Scaling.DefaultScaling
+                        )
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(languageSettings.localized("App logo description", [appName]))
 
                 if isSpinnerVisible {
                     spinner

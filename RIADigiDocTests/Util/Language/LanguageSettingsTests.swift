@@ -79,6 +79,27 @@ struct LanguageSettingsTests {
         }
     }
 
+    @Test(arguments: ["en", "et"])
+    func localized_namesTheAppLogoWithTheAppName(languageCode: String) async {
+        mockDataStore.getSelectedLanguageHandler = { languageCode }
+        await languageSettings.setSelectedLanguage(newLanguageCode: languageCode)
+        let appName = await languageSettings.localized("App name")
+
+        let result = await languageSettings.localized("App logo description", [appName])
+
+        #expect(result == "RIA DigiDoc, logo")
+    }
+
+    @Test(arguments: [("en", "Close menu"), ("et", "Sulge menüü")])
+    func localized_resolvesTheBottomSheetCloseLabel(languageCode: String, expected: String) async {
+        mockDataStore.getSelectedLanguageHandler = { languageCode }
+        await languageSettings.setSelectedLanguage(newLanguageCode: languageCode)
+
+        let result = await languageSettings.localized("Close menu")
+
+        #expect(result == expected)
+    }
+
     @Test(arguments: [
         (["et", "en"], "et"),
         (["en", "et"], "en"),

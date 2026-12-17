@@ -127,6 +127,24 @@
         }
       }
     },
+    "App logo description" : {
+      "comment" : "Accessibility label for an app logo shown next to the app name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, logo"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, logo"
+          }
+        }
+      }
+    },
     "App name" : {
       "comment" : "App name",
       "extractionState" : "manual",
@@ -949,6 +967,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sulge ümbrik"
+          }
+        }
+      }
+    },
+    "Close menu" : {
+      "comment" : "Accessibility label for the close button of a bottom sheet menu",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close menu"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulge menüü"
           }
         }
       }
