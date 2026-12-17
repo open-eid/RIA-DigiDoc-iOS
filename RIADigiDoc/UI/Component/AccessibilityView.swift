@@ -25,6 +25,7 @@ struct AccessibilityView: View {
                             AccessibilityHeader()
                             AccessibilityScreenReaderSection()
                             AccessibilityScreenMagnificationSection()
+                            AccessibilityAppSettingsSection()
                         }
                     ).padding(.horizontal, Dimensions.Padding.SPadding)
                 }

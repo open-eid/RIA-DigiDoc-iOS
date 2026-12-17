@@ -3786,6 +3786,42 @@
         }
       }
     },
+    "Main accessibility app settings theme" : {
+      "comment" : "Theme switcher instructions. %1$@ = Settings (gear) button label, %2$@ = Appearance menu item, %3$@ / %4$@ / %5$@ = System default / Light / Dark theme names. %3$@ is used twice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RIA DigiDoc lets you change the colour theme of the application. To change it, tap the %1$@ button (gear icon) in the top right corner of the screen, select %2$@ and choose %3$@, %4$@ or %5$@. %3$@ follows the dark mode setting of your smart device."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RIA DigiDoc võimaldab muuta rakenduse värviteemat. Selleks vajuta ekraani paremas ülanurgas nuppu %1$@ (hammasratta ikoon), vali %2$@ ning seejärel %3$@, %4$@ või %5$@. %3$@ järgib sinu nutiseadme tumeda režiimi seadet."
+          }
+        }
+      }
+    },
+    "Main accessibility app settings title" : {
+      "comment" : "Main accessibility app settings title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibility settings in RIA DigiDoc"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RIA DigiDoc ligipääsetavuse seaded"
+          }
+        }
+      }
+    },
     "Main accessibility introduction" : {
       "comment" : "Main accessibility introduction",
       "extractionState" : "manual",
