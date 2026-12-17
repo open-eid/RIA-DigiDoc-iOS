@@ -39,6 +39,15 @@ struct LanguageSettingsTests {
         #expect(result.contains("3"))
     }
 
+    @Test(arguments: [("en", "Tab 2 of 3"), ("et", "Vahekaart 2, kokku 3")])
+    func localized_formatsTabPositionWithoutAFraction(languageCode: String, expected: String) async {
+        await languageSettings.setSelectedLanguage(newLanguageCode: languageCode)
+
+        let position = await languageSettings.localized("Tab position", [2, 3])
+
+        #expect(position == expected)
+    }
+
     @Test
     func setSelectedLanguage_success() async throws {
         let testLanguageCode: String = "et"

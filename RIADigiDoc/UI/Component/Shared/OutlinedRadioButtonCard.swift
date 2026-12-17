@@ -7,7 +7,6 @@ import FactoryKit
 struct OutlinedRadioButtonCard<Content: View>: View {
     @AppTheme private var theme
     @AppTypography private var typography
-    @Environment(LanguageSettings.self) private var languageSettings
 
     let title: String
     let isSelected: Bool
@@ -39,14 +38,6 @@ struct OutlinedRadioButtonCard<Content: View>: View {
         self.content = content
     }
 
-    func getAccessibilityLabelWithState(_ baseAccessibilityLabel: String) -> String {
-        let checked = isSelected
-        ? languageSettings.localized("Radiobutton checked")
-        : languageSettings.localized("Radiobutton unchecked")
-
-        return "\(baseAccessibilityLabel) \(checked)"
-    }
-
     var body: some View {
         VStack(
             spacing: contentSpacing,
@@ -66,7 +57,7 @@ struct OutlinedRadioButtonCard<Content: View>: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(getAccessibilityLabelWithState(title.lowercased()))
+                .selectionControlAccessibility(label: title, isSelected: isSelected, role: .radioButton)
                 .accessibilityInputLabels(self.accessibilityInputLabels)
 
                 if isSelected {

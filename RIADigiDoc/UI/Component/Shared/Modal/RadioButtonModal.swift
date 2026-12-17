@@ -4,7 +4,6 @@
 import SwiftUI
 
 public struct RadioButtonModal<Option: Identifiable & Hashable>: View {
-    @Environment(LanguageSettings.self) private var languageSettings
     @AppTheme private var theme
     @AppTypography private var typography
 
@@ -56,13 +55,6 @@ public struct RadioButtonModal<Option: Identifiable & Hashable>: View {
                     titleKey: { chosenOption in chosenOption[keyPath: titleKeyPath] },
                     onSelect: { chosenOption in
                         selectedOption = chosenOption
-                    },
-                    accessibilityLabel: { chosenOption, isSelected in
-                        let title = languageSettings.localized(chosenOption[keyPath: titleKeyPath])
-                        let selected = isSelected
-                        ? languageSettings.localized("Radiobutton selected")
-                        : languageSettings.localized("Radiobutton unselected")
-                        return "\(title) \(selected)"
                     },
                     trailingSpacer: false
                 )

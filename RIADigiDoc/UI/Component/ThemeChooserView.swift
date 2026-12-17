@@ -32,13 +32,6 @@ struct ThemeChooserView: View {
                     onSelect: { themeOption in
                         Task { await themeSettings.setSelectedTheme(themeOption.themeKey) }
                     },
-                    accessibilityLabel: { themeOption, isSelected in
-                        let title = languageSettings.localized(themeOption.titleKey)
-                        let selected = isSelected
-                        ? languageSettings.localized("Menu theme selected")
-                        : languageSettings.localized("Menu theme unselected")
-                        return "\(title) \(selected)"
-                    }
                 )
                 .padding(.horizontal, Dimensions.Padding.SPadding)
                 .padding(.vertical, Dimensions.Padding.XSPadding)

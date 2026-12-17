@@ -30,13 +30,6 @@ struct LanguageChooserView: View {
                     onSelect: { languageOption in
                         Task {await viewModel.selectLanguage(code: languageOption.code)}
                     },
-                    accessibilityLabel: { languageOption, isSelected in
-                        let title = languageSettings.localized(languageOption.titleKey)
-                        let selected = isSelected
-                        ? languageSettings.localized("Menu language selected")
-                        : languageSettings.localized("Menu language unselected")
-                        return "\(title) \(selected)"
-                    },
                     accessibilityInputLabel: { languageOption in
                         let inputLabel = languageOption.accessibilityInputLabel
                         let title = languageSettings.localized(languageOption.titleKey)

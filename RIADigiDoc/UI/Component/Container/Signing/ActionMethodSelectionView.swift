@@ -34,19 +34,6 @@ struct ActionMethodSelectionView: View {
         }
     }
 
-    private var selectedActionMethodLabel: String {
-        switch actionType {
-        case .decrypt:
-            languageSettings.localized("Decryption method")
-        case .signing:
-            languageSettings.localized("Signing method")
-        case .myeid:
-            languageSettings.localized("Identification method")
-        case .auth, .certificate, .signingWebEid:
-            "" // Web eID flows never present this view
-        }
-    }
-
     var saveButtonAccessibilityLabel: String {
         switch actionType {
         case .decrypt:
@@ -96,13 +83,6 @@ struct ActionMethodSelectionView: View {
                             onSelect: { actionMethod in
                                 selectedMethod = actionMethod
                             },
-                            accessibilityLabel: { actionMethod, _ in
-                                let method = languageSettings.localized(actionMethod.rawValue)
-                                let selected = actionMethod == selectedMethod
-                                ? languageSettings.localized("Radiobutton selected")
-                                : languageSettings.localized("Radiobutton unselected")
-                                return "\(selectedActionMethodLabel) \(method) \(selected)"
-                            }
                         )
 
                         PrimaryButton(
