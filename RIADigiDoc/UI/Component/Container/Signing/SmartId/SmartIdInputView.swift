@@ -29,7 +29,11 @@ struct SmartIdInputView: View {
     }
 
     private var personalCodeErrorText: String {
-        return languageSettings.localized(personalCodeError ?? "")
+        let key = personalCodeError ?? ""
+        if key == "Invalid personal code" && country == .latvia {
+            return languageSettings.localized("Invalid Latvian personal code")
+        }
+        return languageSettings.localized(key)
     }
 
     private var rememberMeLabel: String {

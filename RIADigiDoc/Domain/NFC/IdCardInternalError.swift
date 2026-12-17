@@ -51,6 +51,8 @@ public enum IdCardInternalError: Error {
             return .cancelledByUser
         case .invalidNewPin:
             return .invalidNewPIN
+        case .cardNotSupported:
+            return .cardNotSupported
         default:
             return .sessionError
         }

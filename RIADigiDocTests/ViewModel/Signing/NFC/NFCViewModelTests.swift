@@ -679,7 +679,7 @@ final class NFCViewModelTests {
         #expect(viewModel.showNfcAlertMessage)
         #expect(viewModel.nfcAlertMessageKey == "PIN1 locked")
         #expect(viewModel.nfcAlertMessageUrl == "PIN1 locked URL")
-        #expect(viewModel.nfcErrorKey != "PIN blocked")
+        #expect(viewModel.nfcErrorKey != "PIN blocked go to My eID")
     }
 
     // MARK: - signing certificate helpers
@@ -1156,6 +1156,33 @@ final class NFCViewModelTests {
     }
 
     @Test
+    func signWebEid_showsCardNotSupportedInsteadOfConnectionLost() async {
+        mockDataStore.getSelectedLanguageHandler = {
+            "et"
+        }
+
+        mockUserAgentUtil.userAgentHandler = { _, _ in
+            "TestUserAgent"
+        }
+
+        mockOperationWebEidSign.startOperationHandler =
+        { _, _, _, _, _, _, _ in
+            throw nfclib.IdCardInternalError.cardNotSupported
+        }
+
+        _ = await viewModel.signWebEid(
+            canNumber: "123456",
+            pin2: "12345",
+            responseUri: "url",
+            hash: "hash",
+            expectedSigningCertBase64: "cert",
+            strings: mockNFCSessionStrings
+        )
+
+        #expect(viewModel.nfcErrorKey == "NFC card not supported")
+    }
+
+    @Test
     func signWebEid_showsPinBlockedWhenNfclibReportsNoRetriesLeft() async {
         mockDataStore.getSelectedLanguageHandler = {
             "et"
@@ -1179,7 +1206,7 @@ final class NFCViewModelTests {
             strings: mockNFCSessionStrings
         )
 
-        #expect(viewModel.nfcErrorKey == "PIN blocked")
+        #expect(viewModel.nfcErrorKey == "PIN blocked go to My eID")
         #expect(viewModel.nfcErrorExtraArguments == [CodeType.pin2.name])
     }
 
@@ -1337,7 +1364,7 @@ final class NFCViewModelTests {
         let mockCardInfo = CardInfo(
             givenName: "User",
             surname: "Test",
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             citizenship: "EST",
             documentNumber: "AA1234567",
             dateOfExpiry: "31.12.2030"
@@ -1376,7 +1403,7 @@ final class NFCViewModelTests {
         #expect(result != nil)
         #expect(result?.publicData.surname == "Test")
         #expect(result?.publicData.givenName == "User")
-        #expect(result?.publicData.personalCode == "39001010000")
+        #expect(result?.publicData.personalCode == "60001019906")
         #expect(result?.publicData.citizenship == "EST")
         #expect(result?.publicData.documentNumber == "AA1234567")
         #expect(result?.publicData.dateOfExpiry == "31.12.2030")

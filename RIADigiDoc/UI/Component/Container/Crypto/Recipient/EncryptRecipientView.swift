@@ -253,6 +253,7 @@ struct EncryptRecipientView: View {
 
                     Task {
                         await viewModel.loadRecipients()
+                        announceEmptySearchResult()
                     }
                 }
             )
@@ -540,6 +541,15 @@ struct EncryptRecipientView: View {
         let message = languageSettings.localized(key)
         Toast.show(message, type: type)
         AccessibilityUtil.announceMessage(message)
+    }
+
+    private func announceEmptySearchResult() {
+        guard voiceOverEnabled else { return }
+        if let messageKey = viewModel.emptyStateMessageKey {
+            AccessibilityUtil.announceMessage(languageSettings.localized(messageKey))
+        } else if allFoundRecipientsAdded {
+            AccessibilityUtil.announceMessage(languageSettings.localized("Recipients already exist in the container"))
+        }
     }
 
     private func emptyStateView(_ text: String) -> some View {

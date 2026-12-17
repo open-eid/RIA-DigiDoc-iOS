@@ -196,6 +196,11 @@ struct FloatingLabelTextField: View {
 
     // MARK: - Body
 
+    private var fieldAccessibilityHint: String {
+        guard isError, !errorText.isEmpty else { return accessibilityHint }
+        return [errorText, accessibilityHint].filter { !$0.isEmpty }.joined(separator: " ")
+    }
+
     var body: some View {
         VStack(
             alignment: .leading
@@ -369,7 +374,7 @@ struct FloatingLabelTextField: View {
             guard !newValue.isEmpty else { return }
             AccessibilityUtil.announceMessage(newValue)
         })
-        .accessibilityHint(Text(verbatim: accessibilityHint))
+        .accessibilityHint(Text(verbatim: fieldAccessibilityHint))
         .accessibilityValue(Text(verbatim: fieldAccessibilityValue))
         .frame(minHeight: Dimensions.Icon.IconSizeXXS)
     }

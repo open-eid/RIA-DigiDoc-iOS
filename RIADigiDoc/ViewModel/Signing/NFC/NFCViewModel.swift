@@ -341,7 +341,7 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
             }
 
             if let nfcIdCardError = error as? nfclib.IdCardInternalError {
-                handleIdCardError(IdCardError(nfcIdCardError.getIdCardError()), pinType: CodeType.pin1)
+                handleIdCardError(IdCardError(internalError: nfcIdCardError), pinType: CodeType.pin1)
                 return nil
             }
 
@@ -429,7 +429,7 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
             }
 
             if let nfcIdCardError = error as? nfclib.IdCardInternalError {
-                handleIdCardError(IdCardError(nfcIdCardError.getIdCardError()), pinType: .pin2)
+                handleIdCardError(IdCardError(internalError: nfcIdCardError), pinType: .pin2)
                 return nil
             }
 
@@ -495,7 +495,7 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
             }
 
             if let nfcIdCardError = error as? nfclib.IdCardInternalError {
-                handleIdCardError(IdCardError(nfcIdCardError.getIdCardError()), pinType: .pin1)
+                handleIdCardError(IdCardError(internalError: nfcIdCardError), pinType: .pin1)
                 return nil
             }
 
@@ -543,7 +543,7 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
             }
 
             if let nfcIdCardError = error as? nfclib.IdCardInternalError {
-                handleIdCardError(IdCardError(nfcIdCardError.getIdCardError()), pinType: .pin2)
+                handleIdCardError(IdCardError(internalError: nfcIdCardError), pinType: .pin2)
                 return nil
             }
 
@@ -612,7 +612,7 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
             }
 
             if let nfcIdCardError = error as? nfclib.IdCardInternalError {
-                handleIdCardError(IdCardError(nfcIdCardError.getIdCardError()), pinType: .pin2)
+                handleIdCardError(IdCardError(internalError: nfcIdCardError), pinType: .pin2)
                 return nil
             }
 
@@ -676,7 +676,7 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
             }
 
             if let nfcIdCardError = error as? nfclib.IdCardInternalError {
-                handleIdCardError(IdCardError(nfcIdCardError.getIdCardError()), pinType: .pin2)
+                handleIdCardError(IdCardError(internalError: nfcIdCardError), pinType: .pin2)
                 return nil
             }
 
@@ -717,22 +717,29 @@ class NFCViewModel: NFCViewModelProtocol, Loggable {
             nfcErrorKey = "Wrong CAN"
             nfcErrorExtraArguments = []
         case .wrongPIN(let triesLeft):
-            if triesLeft > 1 {
-                nfcErrorKey = "PIN verification error multiple"
-                nfcErrorExtraArguments = [pinType.name, String(triesLeft)]
-            } else if triesLeft == 1 {
-                nfcErrorKey = "PIN verification error one"
-                nfcErrorExtraArguments = [pinType.name]
-            } else {
-                nfcErrorKey = "PIN blocked"
-                nfcErrorExtraArguments = [pinType.name]
-            }
+            handleWrongPIN(triesLeft: triesLeft, pinType: pinType)
         case .sessionError:
             nfcErrorKey = "NFC session error"
+            nfcErrorExtraArguments = []
+        case .cardNotSupported:
+            nfcErrorKey = "NFC card not supported"
             nfcErrorExtraArguments = []
         default:
             nfcErrorKey = "NFC technical error"
             nfcErrorExtraArguments = []
+        }
+    }
+
+    private func handleWrongPIN(triesLeft: Int, pinType: CodeType) {
+        if triesLeft > 1 {
+            nfcErrorKey = "PIN verification error multiple"
+            nfcErrorExtraArguments = [pinType.name, String(triesLeft)]
+        } else if triesLeft == 1 {
+            nfcErrorKey = "PIN verification error one"
+            nfcErrorExtraArguments = [pinType.name]
+        } else {
+            nfcErrorKey = "PIN blocked go to My eID"
+            nfcErrorExtraArguments = [pinType.name]
         }
     }
 

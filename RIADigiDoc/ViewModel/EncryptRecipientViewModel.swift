@@ -70,12 +70,13 @@ class EncryptRecipientViewModel: EncryptRecipientViewModelProtocol, Loggable {
             return
         }
 
-        let result = await openLdap.search(identityCode: searchText)
+        let query = searchText
+        let result = await openLdap.search(identityCode: query)
+        guard searchText == query else { return }
 
         if result.tooManyResults {
             recipients = []
-            emptyStateMessageKey = nil
-            errorMessage = ToastMessage(key: "Too many results", args: [])
+            emptyStateMessageKey = "Too many results"
             EncryptRecipientViewModel.logger().error("Too many results for \(self.searchText)")
         } else if result.addressees.isEmpty {
             let messageKey = result.isNetworkError
@@ -90,7 +91,6 @@ class EncryptRecipientViewModel: EncryptRecipientViewModelProtocol, Loggable {
 
             recipients = []
             emptyStateMessageKey = messageKey
-            errorMessage = ToastMessage(key: messageKey, args: [])
         } else {
             recipients = result.addressees
             emptyStateMessageKey = nil

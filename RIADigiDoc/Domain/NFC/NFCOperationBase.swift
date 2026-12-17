@@ -65,6 +65,8 @@ public class NFCOperationBase: NSObject, Loggable, @MainActor NFCTagReaderSessio
             nfcError = strings?.courierCardErrorMessage ?? ""
         case .pinLocked:
             nfcError = strings?.pinLockedErrorMessage ?? ""
+        case .cardNotSupported:
+            nfcError = strings?.cardNotSupportedErrorMessage ?? ""
         default:
             nfcError = strings?.technicalErrorMessage ?? ""
         }
@@ -95,7 +97,7 @@ public class NFCOperationBase: NSObject, Loggable, @MainActor NFCTagReaderSessio
         _ error: nfclib.IdCardInternalError,
         session: NFCTagReaderSession
     ) {
-        let idCardError = IdCardError(error.getIdCardError())
+        let idCardError = IdCardError(internalError: error)
         Self.logger().error("NFC: IdCardError detected: \(idCardError)")
         operationError = error
         handleIdCardError(idCardError)
