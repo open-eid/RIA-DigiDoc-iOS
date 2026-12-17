@@ -4722,6 +4722,24 @@
         }
       }
     },
+    "Main home menu help accessibility" : {
+      "comment" : "Accessibility label for the help link, followed by the help site address",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abi"
+          }
+        }
+      }
+    },
     "Main home menu help url" : {
       "comment" : "Main home menu help url",
       "extractionState" : "manual",

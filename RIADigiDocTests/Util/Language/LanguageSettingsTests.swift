@@ -80,6 +80,28 @@ struct LanguageSettingsTests {
     }
 
     @Test(arguments: [
+        ("en", "Main home menu help accessibility", "Help, www.id.ee"),
+        ("et", "Main home menu help accessibility", "Abi, www.id.ee"),
+        ("en", "Main about help center", "ID helpdesk, www.id.ee"),
+        ("et", "Main about help center", "ID-abikeskus, www.id.ee")
+    ])
+    func localized_namesTheHelpLinkByPurposeAndSite(
+        languageCode: String,
+        nameKey: String,
+        expectedLabel: String
+    ) async {
+        mockDataStore.getSelectedLanguageHandler = { languageCode }
+        await languageSettings.setSelectedLanguage(newLanguageCode: languageCode)
+
+        let label = AccessibilityUtil.linkAccessibilityLabel(
+            name: await languageSettings.localized(nameKey),
+            urlString: await languageSettings.localized("Main home menu help url")
+        )
+
+        #expect(label == expectedLabel)
+    }
+
+    @Test(arguments: [
         (["et", "en"], "et"),
         (["en", "et"], "en"),
         (["et"], "et")

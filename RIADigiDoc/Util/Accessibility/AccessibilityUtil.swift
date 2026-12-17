@@ -11,4 +11,9 @@ class AccessibilityUtil {
             AccessibilityNotification.Announcement(announcement).post()
         }
     }
+
+    public static func linkAccessibilityLabel(name: String, urlString: String) -> String {
+        guard let host = URL(string: urlString)?.host(), !host.isEmpty else { return name }
+        return "\(name), \(host)"
+    }
 }

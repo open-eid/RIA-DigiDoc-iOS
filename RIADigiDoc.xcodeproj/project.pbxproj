@@ -241,6 +241,7 @@
 				UI/Theme/AppTheme.swift,
 				UI/Theme/Model/ColorPalette.swift,
 				UI/Theme/Theme.swift,
+				Util/Accessibility/AccessibilityUtil.swift,
 				Util/Certificate/CertificateUtil.swift,
 				Util/Certificate/CertificateUtilProtocol.swift,
 				Util/EncryptedData/EncryptedDataUtil.swift,
