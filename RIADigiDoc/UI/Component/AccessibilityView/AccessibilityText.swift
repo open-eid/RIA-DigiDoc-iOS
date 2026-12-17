@@ -8,24 +8,37 @@ struct AccessibilityText: View {
     @AppTheme private var theme
     @AppTypography private var typography
 
-    @Environment(LanguageSettings.self) private var languageSettings
-
     let text: String
     var isUrl: Bool = false
-    var bottomPadding: CGFloat = Dimensions.Padding.SPadding
     var isTitle: Bool = false
+    var linkPurpose: String?
+    var linkContext: String?
 
     var body: some View {
         if isUrl {
             if let url = URL(string: text) {
-                Link(destination: url) {
-                    Text(text)
-                        .underline(true, color: theme.primary)
-                        .foregroundStyle(theme.primary)
-                        .multilineTextAlignment(.leading)
-                        .padding(.bottom, bottomPadding)
+                VStack(alignment: .leading) {
+                    if let linkPurpose {
+                        Text(linkPurpose)
+                            .font(typography.bodyLarge)
+                            .foregroundStyle(theme.onSurface)
+                            .multilineTextAlignment(.leading)
+                            .accessibilityHidden(true)
+                    }
+                    Link(destination: url) {
+                        Text(text)
+                            .underline(true, color: theme.primary)
+                            .foregroundStyle(theme.primary)
+                            .multilineTextAlignment(.leading)
+                            .padding(.bottom, Dimensions.Padding.SPadding)
+                    }
+                    .accessibilityLabel(Text(verbatim:
+                        AccessibilityLinkLabel.label(context: linkContext, purpose: linkPurpose, url: text)
+                    ))
+                    .accessibilityInputLabels(
+                        [linkPurpose.map(AccessibilityLinkLabel.purpose), text].compactMap { $0 }.filter { !$0.isEmpty }
+                    )
                 }
-                .accessibilityLabel(Text(verbatim: "\(languageSettings.localized("Open Button")) \(text)"))
             }
         } else {
             if isTitle {
@@ -33,15 +46,15 @@ struct AccessibilityText: View {
                     .font(typography.titleLarge)
                     .foregroundStyle(theme.onSurface)
                     .multilineTextAlignment(.leading)
-                    .padding(.bottom, bottomPadding)
-                    .accessibilityHeading(.h1)
+                    .padding(.bottom, Dimensions.Padding.SPadding)
+                    .accessibilityHeading(.h2)
                     .accessibilityAddTraits([.isHeader])
             } else {
                 Text(text)
                     .font(typography.bodyLarge)
                     .foregroundStyle(theme.onSurface)
                     .multilineTextAlignment(.leading)
-                    .padding(.bottom, bottomPadding)
+                    .padding(.bottom, Dimensions.Padding.SPadding)
             }
         }
     }

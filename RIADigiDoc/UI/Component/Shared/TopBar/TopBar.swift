@@ -14,6 +14,7 @@ struct TopBarContainer<Content: View>: View {
 
     var title: String?
     var titleAccessibility: String?
+    var titleHeadingLevel: AccessibilityHeadingLevel = .unspecified
 
     var focusesTitleOnAppear: Bool = true
     var showNavigationIcon = true
@@ -74,6 +75,7 @@ struct TopBarContainer<Content: View>: View {
             TopBar(
                 title: title,
                 titleAccessibility: titleAccessibility,
+                titleHeadingLevel: titleHeadingLevel,
                 focusesTitleOnAppear: focusesTitleOnAppear,
                 showNavigationIcon: showNavigationIcon,
                 leftIcon: leftIcon,
@@ -158,6 +160,7 @@ struct TopBar: View {
 
     var title: String?
     var titleAccessibility: String?
+    var titleHeadingLevel: AccessibilityHeadingLevel
 
     var focusesTitleOnAppear: Bool = true
     var showNavigationIcon = true
@@ -211,6 +214,7 @@ struct TopBar: View {
                     .minimumScaleFactor(0.5)
                     .accessibilityLabel(titleAccessibility ?? title)
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityHeading(titleHeadingLevel)
                     .accessibilityFocusOnAppear($isTitleFocused, trigger: title, enabled: focusesTitleOnAppear)
             }
 

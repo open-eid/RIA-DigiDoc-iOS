@@ -16,12 +16,13 @@ struct AccessibilityHeader: View {
                 )
 
                 AccessibilityText(
-                    text: languageSettings.localized("Main accessibility more info"),
-                    bottomPadding: Dimensions.Padding.ZeroPadding
-                )
-                AccessibilityText(
-                    text: languageSettings.localized("Main accessibility more info url"),
-                    isUrl: true
+                    text: languageSettings.localized(
+                        "Main accessibility more info url"
+                    ),
+                    isUrl: true,
+                    linkPurpose: languageSettings.localized(
+                        "Main accessibility more info"
+                    )
                 )
 
                 AccessibilityText(

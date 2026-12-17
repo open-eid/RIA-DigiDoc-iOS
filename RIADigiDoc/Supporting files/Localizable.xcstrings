@@ -4081,13 +4081,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Talkback (Android, built in) "
+            "value" : "TalkBack (Android, built in)"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Talkback (Android, sisseehitatud)"
+            "value" : "TalkBack (Android, sisseehitatud)"
           }
         }
       }
