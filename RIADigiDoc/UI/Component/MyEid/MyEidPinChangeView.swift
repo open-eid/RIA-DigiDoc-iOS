@@ -21,6 +21,7 @@ struct MyEidPinChangeView: View {
     @State private var viewModel: MyEidPinChangeViewModel
     @State private var pinAction: MyEidPinCodeAction
     @State private var codeType: CodeType
+    @State private var isDoneWithInvalidFormat = false
     private var personalCode: String
 
     private var inputErrorMessage: String {
@@ -131,9 +132,32 @@ struct MyEidPinChangeView: View {
         (pinAction == .unblock && viewModel.step == .current) ? .puk : codeType
     }
 
+    private var isPINLengthValid: Bool {
+        viewModel.isPINLengthValid(for: currentCodeType, pin: Array(viewModel.input.utf8))
+    }
+
+    private var formatErrorMessage: String {
+        let code = Array(viewModel.input.utf8)
+        switch currentCodeType.validateFormat(code) {
+        case nil:
+            return ""
+        case .wrongLength(_, let maximum) where code.count > maximum:
+            return languageSettings.localized("PIN too long", [currentCodeType.name])
+        case .wrongLength where isDoneWithInvalidFormat:
+            return languageSettings.localized("PIN too short", [currentCodeType.name])
+        case .notNumeric where isDoneWithInvalidFormat:
+            return languageSettings.localized("PIN digits only", [currentCodeType.name])
+        default:
+            return ""
+        }
+    }
+
+    private var displayedErrorMessage: String {
+        inputErrorMessage.isEmpty ? formatErrorMessage : inputErrorMessage
+    }
+
     private var isInputError: Bool {
-        !inputErrorMessage.isEmpty ||
-        !viewModel.isPINLengthValid(for: currentCodeType, pin: Array(viewModel.input.utf8))
+        !displayedErrorMessage.isEmpty
     }
 
     // Validation mutates the view model, so it must run on change - never during a body read.
@@ -232,7 +256,7 @@ struct MyEidPinChangeView: View {
 
                     PrimaryButton(
                         text: buttonTitle,
-                        isButtonEnabled: !viewModel.input.isEmpty && !isInputError,
+                        isButtonEnabled: !viewModel.input.isEmpty && isPINLengthValid && inputErrorMessage.isEmpty,
                         action: {
                             Task { await viewModel.submit(nfcStringsUtil: nfcStringsUtil) }
                         },
@@ -275,13 +299,18 @@ struct MyEidPinChangeView: View {
                     viewModel.resetErrors()
                 })
                 .onChange(of: viewModel.input) { _, _ in
+                    isDoneWithInvalidFormat = false
                     validateInput()
                 }
                 .onChange(of: viewModel.step) { _, _ in
+                    isDoneWithInvalidFormat = false
                     validateInput()
                     DispatchQueue.main.async {
                         stepTitleFocused = true
                     }
+                }
+                .onDisappear {
+                    viewModel.clearSensitiveDataOnBackground()
                 }
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .background {
@@ -300,12 +329,20 @@ struct MyEidPinChangeView: View {
                 text: $viewModel.input,
                 isSecure: true,
                 isError: isInputError,
-                errorText: inputErrorMessage,
+                errorText: displayedErrorMessage,
                 keyboardType: .numberPad,
                 identifier: "pinInput",
                 sortPriority: 0,
                 spellOutCharacters: true,
                 onDone: {
+                    if !viewModel.input.isEmpty && !isPINLengthValid {
+                        isDoneWithInvalidFormat = true
+                        return
+                    }
+                    if viewModel.step == .confirm && !viewModel.input.isEmpty && !viewModel.verifyRepeatedCode() {
+                        viewModel.handleConfirmStepError(isSubmitted: true)
+                        return
+                    }
                     if voiceOverEnabled || (viewModel.step == .confirm || (
                         viewModel.input.isEmpty || !inputErrorMessage.isEmpty
                     )) { return }

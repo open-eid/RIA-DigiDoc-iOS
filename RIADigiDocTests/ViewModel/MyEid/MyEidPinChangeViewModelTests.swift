@@ -31,14 +31,14 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
             operationUnblockPin: mockOperationUnblockPin
         )
 
-        #expect(viewModel.personalCode == "39001010000")
+        #expect(viewModel.personalCode == "60001019906")
         #expect(viewModel.pinAction == .change)
         #expect(viewModel.codeType == .pin1)
         #expect(viewModel.actionMethod == .idCardViaNFC)
@@ -53,7 +53,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -71,7 +71,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -96,7 +96,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -113,7 +113,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -130,7 +130,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin2,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -147,7 +147,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin2,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -164,7 +164,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .unblock,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -181,7 +181,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .puk,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -198,7 +198,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -217,7 +217,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -235,7 +235,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -255,7 +255,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -274,14 +274,14 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
             operationUnblockPin: mockOperationUnblockPin
         )
 
-        viewModel.input = "1990"
+        viewModel.input = "2000"
         viewModel.verifyNewCode()
 
         #expect(viewModel.inputErrorMessage == "PIN part of date of birth")
@@ -295,7 +295,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -320,7 +320,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -346,7 +346,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -373,7 +373,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -392,6 +392,105 @@ final class MyEidPinChangeViewModelTests {
         #expect(viewModel.inputErrorMessageExtraArguments == [CodeType.pin1.name])
     }
 
+    @Test
+    func handleConfirmStepError_waitsUntilRepeatIsAsLongAsNewCode() async throws {
+        let viewModel = MyEidPinChangeViewModel(
+            pinAction: .change,
+            codeType: .pin1,
+            personalCode: "60001019906",
+            actionMethod: .idCardViaNFC,
+            sharedMyEidSession: mockSharedMyEidSession,
+            operationChangePin: mockOperationChangePin,
+            operationUnblockPin: mockOperationUnblockPin
+        )
+
+        viewModel.input = "4063"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+        viewModel.input = "8061"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        viewModel.input = "123"
+        viewModel.handleConfirmStepError()
+
+        #expect(viewModel.inputErrorMessage == nil)
+    }
+
+    @Test
+    func handleConfirmStepError_showsMismatchForShorterRepeatWhenSubmitted() async throws {
+        let viewModel = MyEidPinChangeViewModel(
+            pinAction: .change,
+            codeType: .pin1,
+            personalCode: "60001019906",
+            actionMethod: .idCardViaNFC,
+            sharedMyEidSession: mockSharedMyEidSession,
+            operationChangePin: mockOperationChangePin,
+            operationUnblockPin: mockOperationUnblockPin
+        )
+
+        viewModel.input = "4063"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+        viewModel.input = "8061"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        viewModel.input = "806"
+        viewModel.handleConfirmStepError(isSubmitted: true)
+
+        #expect(viewModel.inputErrorMessage == "PIN repeat error")
+    }
+
+    @Test
+    func handleConfirmStepError_keepsMismatchWhenInputIsClearedAfterSubmit() async throws {
+        let viewModel = MyEidPinChangeViewModel(
+            pinAction: .change,
+            codeType: .pin1,
+            personalCode: "60001019906",
+            actionMethod: .idCardViaNFC,
+            sharedMyEidSession: mockSharedMyEidSession,
+            operationChangePin: mockOperationChangePin,
+            operationUnblockPin: mockOperationUnblockPin
+        )
+
+        viewModel.input = "4063"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+        viewModel.input = "80615"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+        viewModel.input = "8061"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        viewModel.handleConfirmStepError()
+
+        #expect(viewModel.input.isEmpty)
+        #expect(viewModel.inputErrorMessage == "PIN repeat error")
+    }
+
+    @Test
+    func submit_allowsRetypingRepeatAfterMismatch() async throws {
+        let viewModel = MyEidPinChangeViewModel(
+            pinAction: .change,
+            codeType: .pin1,
+            personalCode: "60001019906",
+            actionMethod: .idCardViaNFC,
+            sharedMyEidSession: mockSharedMyEidSession,
+            operationChangePin: mockOperationChangePin,
+            operationUnblockPin: mockOperationUnblockPin
+        )
+
+        viewModel.input = "4063"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+        viewModel.input = "80615"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        viewModel.input = "8061"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+        #expect(viewModel.inputErrorMessage == "PIN repeat error")
+        #expect(viewModel.step == .confirm)
+
+        viewModel.input = "80615"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        #expect(mockOperationChangePin.startChangingCallCount == 1)
+    }
+
     // MARK: - Submit confirm step
 
     @Test
@@ -399,7 +498,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -423,7 +522,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .unblock,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -447,7 +546,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -460,6 +559,34 @@ final class MyEidPinChangeViewModelTests {
     }
 
     @Test
+    func submit_cancellingCardReadReturnsToFirstStep() async throws {
+        mockOperationChangePin.startChangingHandler = { _, _, _, _, _ in
+            throw IdCardInternalError.cancelledByUser
+        }
+
+        let viewModel = MyEidPinChangeViewModel(
+            pinAction: .change,
+            codeType: .pin1,
+            personalCode: "60001019906",
+            actionMethod: .idCardViaNFC,
+            sharedMyEidSession: mockSharedMyEidSession,
+            operationChangePin: mockOperationChangePin,
+            operationUnblockPin: mockOperationUnblockPin
+        )
+
+        viewModel.input = "4862"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+        viewModel.input = "8261"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+        viewModel.input = "8261"
+        await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
+
+        #expect(viewModel.step == .current)
+        #expect(viewModel.errorMessage == nil)
+        #expect(viewModel.input.isEmpty)
+    }
+
+    @Test
     func submit_cardRejectingNewPinReportsRejectionRatherThanGeneralError() async throws {
         mockOperationChangePin.startChangingHandler = { _, _, _, _, _ in
             throw IdCardInternalError.invalidNewPin
@@ -468,7 +595,7 @@ final class MyEidPinChangeViewModelTests {
         let viewModel = MyEidPinChangeViewModel(
             pinAction: .change,
             codeType: .pin1,
-            personalCode: "39001010000",
+            personalCode: "60001019906",
             actionMethod: .idCardViaNFC,
             sharedMyEidSession: mockSharedMyEidSession,
             operationChangePin: mockOperationChangePin,
@@ -484,7 +611,7 @@ final class MyEidPinChangeViewModelTests {
         viewModel.input = "8261"
         await viewModel.submit(nfcStringsUtil: makeNFCStringsUtil())
 
-        #expect(viewModel.errorMessage == "PIN too easy")
+        #expect(viewModel.errorMessage == "PIN rejected by card")
         #expect(viewModel.errorMessageExtraArguments == [CodeType.pin1.name])
         #expect(viewModel.step == .current)
         #expect(viewModel.isSuccess == false)

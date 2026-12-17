@@ -127,7 +127,7 @@ struct ProxySettingsView: View {
             placeholder: proxyPortTitle,
             text: $viewModel.portText,
             isError: !viewModel.isPortTextValid,
-            errorText: languageSettings.localized("Main settings proxy port error"),
+            errorText: viewModel.isPortTextValid ? "" : languageSettings.localized("Main settings proxy port error"),
             keyboardType: .numberPad,
             identifier: "proxyPort"
         )
