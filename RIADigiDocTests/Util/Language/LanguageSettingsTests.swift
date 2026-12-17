@@ -39,6 +39,32 @@ struct LanguageSettingsTests {
         #expect(result.contains("3"))
     }
 
+    @Test(arguments: ["en", "et"])
+    func localized_removalDialogLabelsStartWithTheVisibleButtonText(languageCode: String) async {
+        await languageSettings.setSelectedLanguage(newLanguageCode: languageCode)
+        let visibleRemove = await languageSettings.localized("Remove")
+        let visibleCancel = await languageSettings.localized("Cancel")
+
+        for item in ["file", "signature", "recipient", "container"] {
+            let confirmLabel = await languageSettings.localized("Confirm \(item) removal")
+            let cancelLabel = await languageSettings.localized("Cancel \(item) removal")
+
+            #expect(confirmLabel.hasPrefix(visibleRemove), "'\(confirmLabel)' in \(languageCode)")
+            #expect(confirmLabel != visibleRemove, "'\(item)' confirm label names nothing in \(languageCode)")
+            #expect(cancelLabel.hasPrefix(visibleCancel), "'\(cancelLabel)' in \(languageCode)")
+            #expect(confirmLabel != "Confirm \(item) removal", "missing confirm key for '\(item)'")
+            #expect(cancelLabel != visibleCancel, "'\(item)' cancel label names nothing in \(languageCode)")
+        }
+    }
+
+    @Test(arguments: [("en", "Expanded", "Collapsed"), ("et", "Laiendatud", "Ahendatud")])
+    func localized_expandableStateIsTranslated(languageCode: String, expanded: String, collapsed: String) async {
+        await languageSettings.setSelectedLanguage(newLanguageCode: languageCode)
+
+        #expect(await languageSettings.localized("Expanded") == expanded)
+        #expect(await languageSettings.localized("Collapsed") == collapsed)
+    }
+
     @Test
     func setSelectedLanguage_success() async throws {
         let testLanguageCode: String = "et"

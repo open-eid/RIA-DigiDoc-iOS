@@ -5,6 +5,7 @@ import SwiftUI
 import FactoryKit
 
 struct ExpandableButton: View {
+    @Environment(LanguageSettings.self) private var languageSettings
     @AppTheme private var theme
     @AppTypography private var typography
 
@@ -20,7 +21,7 @@ struct ExpandableButton: View {
     ) {
         self.title = title
         self.detailText = detailText
-        self.isExpanded = isExpanded
+        _isExpanded = State(initialValue: isExpanded)
     }
 
     var body: some View {
@@ -29,6 +30,7 @@ struct ExpandableButton: View {
                 withAnimation {
                     isExpanded.toggle()
                 }
+                AccessibilityUtil.announceMessage(languageSettings.localized(isExpanded ? "Expanded" : "Collapsed"))
             }, label: {
                 HStack(spacing: Dimensions.Padding.XXSPadding) {
                     Image(isExpanded ? "ic_m3_arrow_down_48pt_wght400" : "ic_m3_keyboard_arrow_right_48pt_wght400")
@@ -43,11 +45,12 @@ struct ExpandableButton: View {
                     Text(verbatim: title)
                         .foregroundStyle(theme.primary)
                         .font(typography.bodyLarge)
-                        .accessibilityLabel(title.lowercased())
 
                     Spacer()
                 }
             })
+            .accessibilityLabel(title.lowercased())
+            .accessibilityValue(languageSettings.localized(isExpanded ? "Expanded" : "Collapsed"))
 
             if isExpanded {
                 Text(verbatim: detailText)
@@ -65,4 +68,5 @@ struct ExpandableButton: View {
         detailText: "Technical information about signature"
     )
     .environment(Container.shared.themeSettings())
+    .environment(Container.shared.languageSettings())
 }

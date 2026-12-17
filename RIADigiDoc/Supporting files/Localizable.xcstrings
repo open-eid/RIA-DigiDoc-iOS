@@ -481,7 +481,61 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Katkesta ümbriku eemaldamine"
+            "value" : "Tühista ümbriku eemaldamine"
+          }
+        }
+      }
+    },
+    "Cancel file removal" : {
+      "comment" : "Accessibility label for the removal confirmation dialog button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel file removal"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tühista faili eemaldamine"
+          }
+        }
+      }
+    },
+    "Cancel recipient removal" : {
+      "comment" : "Accessibility label for the removal confirmation dialog button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel recipient removal"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tühista adressaadi eemaldamine"
+          }
+        }
+      }
+    },
+    "Cancel signature removal" : {
+      "comment" : "Accessibility label for the removal confirmation dialog button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel signature removal"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tühista allkirja eemaldamine"
           }
         }
       }
@@ -971,6 +1025,24 @@
         }
       }
     },
+    "Collapsed" : {
+      "comment" : "Accessibility value of an expandable section",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collapsed"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahendatud"
+          }
+        }
+      }
+    },
     "ConcatKDF reference method" : {
       "comment" : "Recipient detail",
       "extractionState" : "manual",
@@ -1050,13 +1122,67 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirm container removal"
+            "value" : "Remove container from app"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kinnita ümbriku eemaldamine"
+            "value" : "Eemalda ümbrik rakendusest"
+          }
+        }
+      }
+    },
+    "Confirm file removal" : {
+      "comment" : "Accessibility label for the removal confirmation dialog button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove file from container"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eemalda fail ümbrikust"
+          }
+        }
+      }
+    },
+    "Confirm recipient removal" : {
+      "comment" : "Accessibility label for the removal confirmation dialog button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove recipient from container"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eemalda adressaat ümbrikust"
+          }
+        }
+      }
+    },
+    "Confirm signature removal" : {
+      "comment" : "Accessibility label for the removal confirmation dialog button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove signature from container"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eemalda allkiri ümbrikust"
           }
         }
       }
@@ -2371,6 +2497,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Päringu saatmine ebaõnnestus. Sellelt IP-aadressilt on ebaõnnestunud päringute arv ületatud. Palun proovige mõne aja pärast uuesti"
+          }
+        }
+      }
+    },
+    "Expanded" : {
+      "comment" : "Accessibility value of an expandable section",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expanded"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laiendatud"
           }
         }
       }
