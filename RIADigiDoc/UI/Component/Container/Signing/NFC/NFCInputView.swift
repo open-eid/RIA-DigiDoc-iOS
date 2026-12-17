@@ -39,10 +39,6 @@ struct NFCInputView: View {
         languageSettings.localized("CAN number location")
     }
 
-    private var rememberMeLabel: String {
-        languageSettings.localized("Remember me")
-    }
-
     private var rememberMeMessage: String {
         languageSettings.localized(isWebEid ? "rememberMeMessageWebEid" : "Remember me message")
     }
@@ -108,7 +104,6 @@ struct NFCInputView: View {
                     ToggleSection(isOn: $rememberMe, label: languageSettings.localized("Remember me"))
                         .padding(.trailing, Dimensions.Padding.XSPadding)
                         .padding(.vertical, Dimensions.Padding.ZeroPadding)
-                        .accessibilityLabel(Text(verbatim: "\(rememberMeLabel) \(rememberMe)"))
 
                     if rememberMe {
                         HStack {

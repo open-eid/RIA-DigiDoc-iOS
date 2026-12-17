@@ -115,6 +115,9 @@ struct RecipientsView: View {
             Text(verbatim:
                     "\(languageSettings.localized(certType)) " +
                     "\(languageSettings.localized("Valid to", [validToDate]))")
+            .accessibilityLabel(Text(verbatim:
+                "\(languageSettings.localized(certType)), \(languageSettings.localized("Valid to", [validToDate]))"
+            ))
             .font(typography.bodyMedium)
             .foregroundStyle(theme.onSurfaceVariant)
             .fixedSize(horizontal: false, vertical: true)

@@ -33,10 +33,6 @@ struct MobileIdInputView: View {
         return languageSettings.localized(personalCodeError ?? "")
     }
 
-    private var rememberMeLabel: String {
-        languageSettings.localized("Remember me")
-    }
-
     init(
         phoneNumber: Binding<String>,
         personalCode: Binding<String>,
@@ -96,7 +92,6 @@ struct MobileIdInputView: View {
                 ToggleSection(isOn: $rememberMe, label: languageSettings.localized("Remember me"))
                     .padding(.trailing, Dimensions.Padding.XSPadding)
                     .padding(.vertical, Dimensions.Padding.ZeroPadding)
-                    .accessibilityLabel(Text(verbatim: "\(rememberMeLabel) \(rememberMe)"))
 
                 if rememberMe {
                     HStack {

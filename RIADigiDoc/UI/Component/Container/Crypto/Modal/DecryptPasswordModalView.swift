@@ -61,7 +61,7 @@ struct DecryptPasswordModalView: View {
                 .font(typography.bodyLarge)
                 .foregroundStyle(theme.onSurface)
                 .fontWeight(.bold)
-                .accessibilityLabel(Text(verbatim: "\(keyLabelTitle) \(keyLabel)"))
+                .accessibilityLabel(Text(verbatim: "\(keyLabelTitle), \(keyLabel)"))
         }
     }
 
