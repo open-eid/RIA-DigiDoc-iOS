@@ -61,6 +61,13 @@ enum Dimensions {
         static let WideScaling: CGFloat = 1.2
     }
 
+    enum DragIndicator {
+        static let width: CGFloat = 36
+        static let height: CGFloat = 5
+        static let topPadding: CGFloat = 5
+        static let opacity: Double = 0.4
+    }
+
     enum TextField {
         static let lineHeightMultiplier: CGFloat = 1.2
         static let paddingMultiplier: CGFloat = 0.4

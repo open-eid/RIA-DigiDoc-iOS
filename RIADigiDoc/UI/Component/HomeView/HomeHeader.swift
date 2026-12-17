@@ -35,9 +35,8 @@ struct HomeHeader: View {
                 .font(typography.displayMedium)
                 .foregroundStyle(theme.onSurface)
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(logoText)
-        .accessibilityAddTraits(.isImage)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(languageSettings.localized("App logo description", [logoText]))
     }
 
     @ViewBuilder

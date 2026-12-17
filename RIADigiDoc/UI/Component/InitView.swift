@@ -32,18 +32,20 @@ struct InitView: View {
                     VStack(
                         spacing: Dimensions.Padding.ZeroPadding
                     ) {
-                        Image("image_eesti_shield")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(height: Dimensions.Icon.IconSizeXXL)
-                            .padding(.top, Dimensions.Padding.LPadding)
-                            .accessibilityLabel(appName.lowercased())
+                        VStack(spacing: Dimensions.Padding.ZeroPadding) {
+                            Image("image_eesti_shield")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(height: Dimensions.Icon.IconSizeXXL)
+                                .padding(.top, Dimensions.Padding.LPadding)
 
-                        Text(appName.uppercased())
-                            .font(typography.headlineMedium)
-                            .foregroundStyle(Color.white)
-                            .padding(.bottom, Dimensions.Padding.LPadding)
-                            .accessibilityLabel(appName.lowercased())
+                            Text(appName.uppercased())
+                                .font(typography.headlineMedium)
+                                .foregroundStyle(Color.white)
+                                .padding(.bottom, Dimensions.Padding.LPadding)
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(languageSettings.localized("App logo description", [appName]))
 
                         LanguageButtonChooserView<SupportedLanguage>(
                             options: languageSettings.supportedLanguages,
