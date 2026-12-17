@@ -197,7 +197,9 @@ struct TopBar: View {
                         .scaledToFit()
                         .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                         .foregroundStyle(theme.onSurfaceVariant)
+                        .expandFocusArea()
                 }
+                .keepLayoutAfterFocusAreaExpansion()
                 .accessibilityLabel(languageSettings.localized(leftIconAccessibility))
                 .accessibilityInputLabels(
                     voiceControlInputLabels(leftIconAccessibilityInput, leftIconAccessibility)
@@ -240,7 +242,9 @@ struct TopBar: View {
                                         .offset(x: Dimensions.Padding.XSPadding, y: -Dimensions.Padding.XSPadding)
                                 }
                             }
+                            .expandFocusArea()
                         }
+                        .keepLayoutAfterFocusAreaExpansion()
                         .accessibilityLabel(languageSettings.localized(extraButtonIconAccessibility))
                         .accessibilityInputLabels(
                             voiceControlInputLabels(
@@ -256,7 +260,9 @@ struct TopBar: View {
                                 .scaledToFit()
                                 .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                                 .foregroundStyle(theme.onSurfaceVariant)
+                                .expandFocusArea()
                         }
+                        .keepLayoutAfterFocusAreaExpansion()
                         .accessibilityLabel(languageSettings.localized(rightPrimaryIconAccessibility))
                         .accessibilityInputLabels(
                             voiceControlInputLabels(
@@ -273,7 +279,9 @@ struct TopBar: View {
                             .scaledToFit()
                             .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                             .foregroundStyle(theme.onSurfaceVariant)
+                            .expandFocusArea()
                     }
+                    .keepLayoutAfterFocusAreaExpansion()
                     .accessibilityLabel(languageSettings.localized(rightSecondaryIconAccessibility))
                     .accessibilityInputLabels(
                         voiceControlInputLabels(

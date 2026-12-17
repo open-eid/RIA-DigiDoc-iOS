@@ -25,7 +25,9 @@ struct BottomSheet: View {
                         .frame(width: Dimensions.Icon.IconSizeXXS, height: Dimensions.Icon.IconSizeXXS)
                         .foregroundStyle(theme.onSurface)
                         .accessibilityLabel(languageSettings.localized("Close"))
+                        .expandFocusArea()
                 })
+                .keepLayoutAfterFocusAreaExpansion()
             }
             .padding(Dimensions.Padding.SPadding)
 
@@ -69,7 +71,9 @@ struct BottomSheet: View {
                             }
                             .foregroundStyle(theme.onSurface)
                             .padding(.horizontal, Dimensions.Padding.MPadding)
+                            .expandFocusArea(.vertical)
                         })
+                    .keepLayoutAfterFocusAreaExpansion(.vertical)
                     .accessibilityFocused($focusedButtonTitle, equals: item.title)
                 }
             }

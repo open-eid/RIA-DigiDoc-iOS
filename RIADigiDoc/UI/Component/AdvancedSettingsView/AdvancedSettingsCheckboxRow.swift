@@ -38,11 +38,13 @@ struct AdvancedSettingsCheckboxRow: View {
                 }
                 .contentShape(Rectangle())
                 .padding(.vertical, Dimensions.Padding.SPadding)
+                .expandFocusArea(.horizontal)
                 .accessibilityLabel(getAccessibilityLabelWithState(label.lowercased()))
                 .accessibilityInputLabels(["Toggle", label])
             }
         )
         .buttonStyle(.plain)
+        .keepLayoutAfterFocusAreaExpansion(.horizontal)
     }
 }
 
