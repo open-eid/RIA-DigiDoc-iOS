@@ -20,7 +20,7 @@ struct InfoHeaderHelpButton: View {
     }
 
     private var accessibilityLabel: String {
-        "\(languageSettings.localized("Open Button")) \(urlString)"
+        AccessibilityUtil.linkAccessibilityLabel(name: helpLabel, urlString: urlString)
     }
 
     var body: some View {

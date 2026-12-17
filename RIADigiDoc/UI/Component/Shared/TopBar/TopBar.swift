@@ -66,7 +66,10 @@ struct TopBarContainer<Content: View>: View {
         if !rightPrimaryIconAccessibility.isEmpty {
             return rightPrimaryIconAccessibility
         }
-        return "\(languageSettings.localized("Open Button")) \(helpUrlString)"
+        return AccessibilityUtil.linkAccessibilityLabel(
+            name: languageSettings.localized("Main home menu help accessibility"),
+            urlString: helpUrlString
+        )
     }
 
     var body: some View {
