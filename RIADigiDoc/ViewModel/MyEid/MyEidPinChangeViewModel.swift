@@ -9,6 +9,8 @@ import UtilsLib
 @MainActor
 @Observable
 final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
+    private static let birthDateFormats = ["ddMMyyyy", "yyyyMMdd", "ddMMyy"]
+
     private(set) var pinAction: MyEidPinCodeAction
     private(set) var codeType: CodeType
     private(set) var personalCode: String
@@ -64,6 +66,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
             stepIndex -= 1
             step = steps[stepIndex]
             input = ""
+            clearCodesToReenter()
         }
     }
 
@@ -91,9 +94,12 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
                 input = ""
                 return
             }
-            guard let currentPinCode = currentCode, let newPinCode = newCode else {
+            let currentPin = currentCode.map { SecureData($0) }
+            let newPin = newCode.map { SecureData($0) }
+            clearPinCodes()
+
+            guard let currentPin, let newPin else {
                 input = ""
-                clearPinCodes()
                 errorMessage = "General error"
                 resetToCurrentPinEntryStep()
                 return
@@ -102,8 +108,8 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
             await performCodeChange(
                 pinAction,
                 codeType: codeType,
-                current: currentPinCode,
-                new: newPinCode,
+                current: currentPin,
+                new: newPin,
                 nfcStringsUtil: nfcStringsUtil
             )
         }
@@ -206,6 +212,15 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
         input = ""
     }
 
+    private func clearCodesToReenter() {
+        if step == .new {
+            newCode?.resetAllBytes()
+            newCode = nil
+        } else {
+            clearPinCodes()
+        }
+    }
+
     private func clearPinCodes() {
         currentCode?.resetAllBytes()
         newCode?.resetAllBytes()
@@ -216,8 +231,8 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
     private func performCodeChange(
         _ action: MyEidPinCodeAction,
         codeType: CodeType,
-        current: [UInt8],
-        new: [UInt8],
+        current: SecureData,
+        new: SecureData,
         nfcStringsUtil: NFCSessionStringsUtil
     ) async {
         do {
@@ -227,8 +242,8 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
                 try await operationChangePin.startChanging(
                     canNumber: canNumber,
                     codeType: codeType,
-                    currentPin: SecureData(current),
-                    newPin: SecureData(new),
+                    currentPin: current,
+                    newPin: new,
                     strings: nfcStringsUtil.makeForChangePin(pinName: codeType.name)
                 )
                 sharedMyEidSession.setIsPinLocked(codeType, isLocked: false)
@@ -236,8 +251,8 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
                 try await operationUnblockPin.startReading(
                     canNumber: canNumber,
                     codeType: codeType,
-                    puk: SecureData(current),
-                    newPin: SecureData(new),
+                    puk: current,
+                    newPin: new,
                     strings: nfcStringsUtil.makeForUnblock(pinName: codeType.name)
                 )
                 sharedMyEidSession.setIsPinBlocked(codeType, isBlocked: false)
@@ -263,8 +278,6 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
 
             isSuccess = false
         }
-
-        clearPinCodes()
     }
 
     private func handleIdCardError(_ error: IdCardError, pinType: CodeType) {
@@ -274,6 +287,7 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
         case .cancelledByUser:
             errorMessage = nil
             errorMessageExtraArguments = []
+            resetToCurrentPinEntryStep()
         case .wrongCAN:
             errorMessage = "Wrong CAN"
             errorMessageExtraArguments = []
@@ -314,14 +328,12 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
             errorMessage = "General error"
             resetToCurrentPinEntryStep()
         }
-        clearPinCodes()
     }
 
     private func resetToCurrentPinEntryStep() {
         stepIndex = 0
         step = steps[0]
-        currentCode = nil
-        newCode = nil
+        clearPinCodes()
         input = ""
     }
 
@@ -367,49 +379,26 @@ final class MyEidPinChangeViewModel: MyEidPinChangeViewModelProtocol, Loggable {
     }
 
     private func isPinBirthDateVariant(pin: [UInt8], personalCode: String) -> Bool {
-        let dateOfBirth: String?
+        guard !pin.isEmpty else { return false }
+
         do {
-            dateOfBirth = try DateUtil.getFormattedDateTime(
-                date: DateOfBirthUtil.parseDateOfBirth(personalCode),
-                isUTC: false
-            )
-            .date
+            let birthDate = try DateOfBirthUtil.parseDateOfBirth(personalCode)
+
+            return MyEidPinChangeViewModel.birthDateFormats.contains { format in
+                let formattedBirthDate = DateUtil.getFormattedDateTime(
+                    date: birthDate,
+                    isUTC: false,
+                    dateOutputFormat: format
+                ).date
+
+                return Array(formattedBirthDate.utf8).contains(pin)
+            }
         } catch {
             MyEidPinChangeViewModel.logger().error(
                 "Unable to parse date from personal code. \(error)"
             )
-
-            dateOfBirth = nil
-        }
-
-        guard let dateOfBirth,
-              let birthDate = DateUtil.stringToDate(dateOfBirth, isUTC: true) else {
             return false
         }
-
-        let components = Calendar.current.dateComponents([.year, .month, .day], from: birthDate)
-        guard let year = components.year,
-              let month = components.month,
-              let day = components.day else { return false }
-
-        let birthDateFormatted = String(format: "%02d%02d%04d", day, month, year)
-
-        let birthDateBytes = Array(birthDateFormatted.utf8)
-
-        guard !pin.isEmpty, pin.count <= birthDateBytes.count else {
-            return false
-        }
-
-        for start in birthDateBytes.indices {
-            let end = start + pin.count
-            guard end <= birthDateBytes.endIndex else { break }
-
-            if birthDateBytes[start..<end].elementsEqual(pin) {
-                return true
-            }
-        }
-
-        return false
     }
 }
 

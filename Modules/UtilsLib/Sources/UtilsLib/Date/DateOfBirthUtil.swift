@@ -44,9 +44,12 @@ public struct DateOfBirthUtil: Sendable, Loggable {
         components.month = month
         components.day = day
 
-        guard let date = Calendar.current.date(from: components) else {
-            DateOfBirthUtil.logger().error("Invalid date \(components)")
-            throw PersonalCodeError.invalidDate("Invalid date \(components)")
+        let calendar = Calendar(identifier: .gregorian)
+
+        guard components.isValidDate(in: calendar),
+              let date = calendar.date(from: components) else {
+            DateOfBirthUtil.logger().error("Date of birth in personal code does not exist")
+            throw PersonalCodeError.invalidDate("Date of birth in personal code does not exist")
         }
 
         return date
