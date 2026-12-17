@@ -236,6 +236,7 @@
 				Domain/Service/Siva/SivaServiceProtocol.swift,
 				LibrarySetup.swift,
 				"Supporting files/Localizable.xcstrings",
+				UI/Component/AccessibilityView/AccessibilityLinkLabel.swift,
 				UI/Component/Toast/ToastType.swift,
 				UI/Theme/AppColors.swift,
 				UI/Theme/AppTheme.swift,

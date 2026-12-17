@@ -30,28 +30,28 @@ struct AccessibilityScreenMagnificationSection: View {
 
                 AccessibilityText(
                     text: languageSettings.localized(
-                        "Main accessibility introduction screen magnification screen tools ios"
-                    ),
-                    bottomPadding: Dimensions.Padding.ZeroPadding
-                )
-                AccessibilityText(
-                    text: languageSettings.localized(
                         "Main accessibility introduction screen magnification screen tools ios url"
                     ),
-                    isUrl: true
+                    isUrl: true,
+                    linkPurpose: languageSettings.localized(
+                        "Main accessibility introduction screen magnification screen tools ios"
+                    ),
+                    linkContext: languageSettings.localized(
+                        "Main accessibility introduction screen magnification screen tools"
+                    )
                 )
 
                 AccessibilityText(
                     text: languageSettings.localized(
-                        "Main accessibility introduction screen magnification screen tools android"
-                    ),
-                    bottomPadding: Dimensions.Padding.ZeroPadding
-                )
-                AccessibilityText(
-                    text: languageSettings.localized(
                         "Main accessibility introduction screen magnification screen tools android url"
                     ),
-                    isUrl: true
+                    isUrl: true,
+                    linkPurpose: languageSettings.localized(
+                        "Main accessibility introduction screen magnification screen tools android"
+                    ),
+                    linkContext: languageSettings.localized(
+                        "Main accessibility introduction screen magnification screen tools"
+                    )
                 )
 
                 AccessibilityText(
@@ -62,28 +62,22 @@ struct AccessibilityScreenMagnificationSection: View {
 
                 AccessibilityText(
                     text: languageSettings.localized(
-                        "Main accessibility introduction screen magnification tools ios"
-                    ),
-                    bottomPadding: Dimensions.Padding.ZeroPadding
-                )
-                AccessibilityText(
-                    text: languageSettings.localized(
                         "Main accessibility introduction screen magnification tools ios url"
                     ),
-                    isUrl: true
+                    isUrl: true,
+                    linkPurpose: languageSettings.localized(
+                        "Main accessibility introduction screen magnification tools ios"
+                    )
                 )
 
                 AccessibilityText(
                     text: languageSettings.localized(
-                        "Main accessibility introduction screen magnification tools android"
-                    ),
-                    bottomPadding: Dimensions.Padding.ZeroPadding
-                )
-                AccessibilityText(
-                    text: languageSettings.localized(
                         "Main accessibility introduction screen magnification tools android url"
                     ),
-                    isUrl: true
+                    isUrl: true,
+                    linkPurpose: languageSettings.localized(
+                        "Main accessibility introduction screen magnification tools android"
+                    )
                 )
             }
         )

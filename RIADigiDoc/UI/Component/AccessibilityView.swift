@@ -14,6 +14,7 @@ struct AccessibilityView: View {
     var body: some View {
         TopBarContainer(
             title: languageSettings.localized("Main home menu accessibility"),
+            titleHeadingLevel: .h1,
             onLeftClick: {
                 dismiss()
             },

@@ -36,28 +36,22 @@ struct AccessibilityScreenReaderSection: View {
 
                 AccessibilityText(
                     text: languageSettings.localized(
-                        "Main accessibility introduction screen reader introduction ios"
-                    ),
-                    bottomPadding: Dimensions.Padding.ZeroPadding
-                )
-                AccessibilityText(
-                    text: languageSettings.localized(
                         "Main accessibility introduction screen reader introduction ios url"
                     ),
-                    isUrl: true
+                    isUrl: true,
+                    linkPurpose: languageSettings.localized(
+                        "Main accessibility introduction screen reader introduction ios"
+                    )
                 )
 
                 AccessibilityText(
                     text: languageSettings.localized(
-                        "Main accessibility introduction screen reader introduction android"
-                    ),
-                    bottomPadding: Dimensions.Padding.ZeroPadding
-                )
-                AccessibilityText(
-                    text: languageSettings.localized(
                         "Main accessibility introduction screen reader introduction android url"
                     ),
-                    isUrl: true
+                    isUrl: true,
+                    linkPurpose: languageSettings.localized(
+                        "Main accessibility introduction screen reader introduction android"
+                    )
                 )
             }
         )
