@@ -31,7 +31,8 @@ struct InputModal: View {
                 title: languageSettings.localized("Container name"),
                 placeholder: placeholder,
                 text: $text,
-                identifier: "renameContainerInput"
+                identifier: "renameContainerInput",
+                labelBackground: theme.surfaceContainerHighest
             )
         }
     }
