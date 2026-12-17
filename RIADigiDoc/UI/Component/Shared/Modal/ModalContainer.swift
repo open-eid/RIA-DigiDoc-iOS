@@ -75,6 +75,12 @@ struct ModalContainer<Content: View>: View {
                         cancelButtonAccessibility ??
                         languageSettings.localized(cancelButtonTitle).lowercased()
                     )
+                    .accessibilityInputLabels(
+                        voiceControlInputLabels(
+                            cancelButtonAccessibility.map { _ in languageSettings.localized(cancelButtonTitle) },
+                            cancelButtonAccessibility ?? languageSettings.localized(cancelButtonTitle)
+                        )
+                    )
                 if isConfirmButtonVisible {
                     Button(languageSettings.localized(confirmButtonTitle)) { onConfirm() }
                         .font(typography.labelLarge)
@@ -84,6 +90,12 @@ struct ModalContainer<Content: View>: View {
                         .accessibilityLabel(
                             confirmButtonAccessibility ??
                             languageSettings.localized(confirmButtonTitle).lowercased()
+                        )
+                        .accessibilityInputLabels(
+                            voiceControlInputLabels(
+                                confirmButtonAccessibility.map { _ in languageSettings.localized(confirmButtonTitle) },
+                                confirmButtonAccessibility ?? languageSettings.localized(confirmButtonTitle)
+                            )
                         )
                 }
             }

@@ -446,6 +446,8 @@ struct SigningView: View {
                 ConfirmModalView(
                     title: languageSettings.localized("Remove signature"),
                     message: languageSettings.localized("Remove signature from container"),
+                    confirmButtonAccessibility: languageSettings.localized("Confirm signature removal"),
+                    cancelButtonAccessibility: languageSettings.localized("Cancel signature removal"),
                     onConfirm: {
                         Task {
                             await handleRemoveSignature()
@@ -464,6 +466,8 @@ struct SigningView: View {
                         "Remove last datafile from container message" :
                             "Remove datafile from container message"
                     ),
+                    confirmButtonAccessibility: languageSettings.localized("Confirm file removal"),
+                    cancelButtonAccessibility: languageSettings.localized("Cancel file removal"),
                     onConfirm: {
                         Task {
                             await handleRemoveDataFile()

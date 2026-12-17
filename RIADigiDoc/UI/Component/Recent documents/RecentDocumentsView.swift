@@ -147,6 +147,8 @@ struct RecentDocumentsView: View {
                         ConfirmModalView(
                             title: "\(languageSettings.localized("Remove container"))?",
                             message: languageSettings.localized("Remove container message"),
+                            confirmButtonAccessibility: languageSettings.localized("Confirm container removal"),
+                            cancelButtonAccessibility: languageSettings.localized("Cancel container removal"),
                             onConfirm: {
                                 guard let file = selectedFile else {
                                     Toast.show(languageSettings.localized("Failed to remove file"))

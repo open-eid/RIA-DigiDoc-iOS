@@ -46,6 +46,5 @@ struct CryptoDataFilesLockedSection: View {
             .padding(Dimensions.Padding.MSPadding)
         }
         .listRowInsets(EdgeInsets())
-        .accessibilityAddTraits([.isButton])
     }
 }

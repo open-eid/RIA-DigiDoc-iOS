@@ -393,6 +393,8 @@ struct EncryptRecipientView: View {
                         ConfirmModalView(
                             title: "\(languageSettings.localized("Remove recipient"))?",
                             message: languageSettings.localized("Remove recipient from container"),
+                            confirmButtonAccessibility: languageSettings.localized("Confirm recipient removal"),
+                            cancelButtonAccessibility: languageSettings.localized("Cancel recipient removal"),
                             onConfirm: {
                                 guard let recipient = selectedRecipient else {
                                     showMessage("Failed to remove recipient")

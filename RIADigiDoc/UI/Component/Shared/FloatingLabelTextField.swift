@@ -166,22 +166,6 @@ struct FloatingLabelTextField: View {
         }
     }
 
-    private var textFieldAccessibility: String {
-        let visibleText: String? =
-        (isSecure && !isPasswordVisible) ? nil :
-        spellOutCharacters ? text.map(String.init)
-            .joined(separator: " ") : text
-
-        return [
-            title,
-            visibleText,
-            errorText
-        ]
-            .compactMap { $0 }
-            .filter { !$0.isEmpty }
-            .joined(separator: " ")
-    }
-
     private var fieldAccessibilityValue: String {
         if text.isEmpty { return "" }
         if isSecure && !isPasswordVisible {
@@ -263,8 +247,11 @@ struct FloatingLabelTextField: View {
         )
         .buttonStyle(.plain)
         .disabled(isDisabled)
-        .accessibilityLabel(Text(verbatim: textFieldAccessibility))
-        .accessibilityValue(Text(verbatim: ""))
+        .accessibilityLabel(Text(verbatim: title))
+        .accessibilityValue(Text(verbatim:
+            [text, isError ? errorText : ""].filter { !$0.isEmpty }.joined(separator: ", ")
+        ))
+        .accessibilityInputLabels([title, text].filter { !$0.isEmpty }.map { Text(verbatim: $0) })
     }
 
     // MARK: - Input

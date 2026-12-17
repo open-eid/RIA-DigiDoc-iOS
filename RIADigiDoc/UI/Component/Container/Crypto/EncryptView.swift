@@ -503,6 +503,8 @@ struct EncryptView: View {
                 ConfirmModalView(
                     title: languageSettings.localized("Remove recipient"),
                     message: languageSettings.localized("Remove recipient from container"),
+                    confirmButtonAccessibility: languageSettings.localized("Confirm recipient removal"),
+                    cancelButtonAccessibility: languageSettings.localized("Cancel recipient removal"),
                     onConfirm: {
                         Task {
                             await handleRemoveRecipient()
@@ -521,6 +523,8 @@ struct EncryptView: View {
                         "Remove last datafile from container message" :
                             "Remove datafile from container message"
                     ),
+                    confirmButtonAccessibility: languageSettings.localized("Confirm file removal"),
+                    cancelButtonAccessibility: languageSettings.localized("Cancel file removal"),
                     onConfirm: {
                         Task {
                             await handleRemoveDataFile()
