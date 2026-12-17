@@ -45,18 +45,14 @@ struct TabView<Tab: RawRepresentable, Content: View>: View where Tab.RawValue ==
                             .frame(maxWidth: .infinity)
                             .padding(.horizontal, Dimensions.Padding.XSPadding)
                             .padding(.vertical, Dimensions.Padding.XSPadding)
-                            .accessibilityLabel(Text(verbatim:
-                                "\(title), " +
-                                "\(languageSettings.localized("Tab")) \(index + 1) / \(titles.count), " +
-                                "\(selectedText)"
-                            ))
-                            .accessibilityInputLabels(
-                                [Text(verbatim: "Tab \(index + 1)")]
-                            )
                     }
                     .buttonStyle(.plain)
                     .frame(maxWidth: .infinity, minHeight: tabMinHeight)
-                    .accessibilityLabel(titles[index].lowercased())
+                    .accessibilityLabel(Text(verbatim: title))
+                    .accessibilityValue(Text(verbatim:
+                        "\(selectedText), \(languageSettings.localized("Tab position", [index + 1, titles.count]))"
+                    ))
+                    .accessibilityInputLabels([Text(verbatim: title), Text(verbatim: "Tab \(index + 1)")])
                 }
             }
             .fixedSize(horizontal: false, vertical: true)

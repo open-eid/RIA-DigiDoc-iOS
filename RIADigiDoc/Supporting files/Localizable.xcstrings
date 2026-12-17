@@ -738,6 +738,24 @@
         }
       }
     },
+    "Checkbox" : {
+      "comment" : "Accessibility role announced for checkboxes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "checkbox"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "märkeruut"
+          }
+        }
+      }
+    },
     "Checkbox checked" : {
       "comment" : "Checkbox checked",
       "extractionState" : "manual",
@@ -5873,78 +5891,6 @@
         }
       }
     },
-    "Menu language selected" : {
-      "comment" : "Menu language selected",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "selected"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "valitud"
-          }
-        }
-      }
-    },
-    "Menu language unselected" : {
-      "comment" : "Menu language",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "unselected"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "valimata"
-          }
-        }
-      }
-    },
-    "Menu theme selected" : {
-      "comment" : "Menu theme selected for accessibility",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Theme selected"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teema valitud"
-          }
-        }
-      }
-    },
-    "Menu theme unselected" : {
-      "comment" : "Menu theme for accessibility",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Theme unselected"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teema valimata"
-          }
-        }
-      }
-    },
     "Mobile-ID" : {
       "comment" : "Mobile-ID signing method",
       "extractionState" : "manual",
@@ -7250,6 +7196,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kui peale vahetamist PUK-kood ununeb ja sertifikaat jääb blokeerituks kolme vale PIN1 või PIN2 sisestamise järel, siis ainus võimalus ID-kaart jälle tööle saada on pöörduda klienditeeninduspunkti poole."
+          }
+        }
+      }
+    },
+    "Radio button" : {
+      "comment" : "Accessibility role announced for radio buttons",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "radio button"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "raadionupp"
           }
         }
       }
@@ -9088,20 +9052,20 @@
         }
       }
     },
-    "Tab" : {
-      "comment" : "Tab view",
+    "Tab position" : {
+      "comment" : "Accessibility value for a tab: its position among the tabs",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tab"
+            "value" : "Tab %1$ld of %2$ld"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vahekaart"
+            "value" : "Vahekaart %1$ld, kokku %2$ld"
           }
         }
       }

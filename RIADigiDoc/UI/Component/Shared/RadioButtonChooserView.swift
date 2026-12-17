@@ -12,7 +12,6 @@ struct RadioButtonChooserView<T: Equatable & Identifiable>: View where T: Hashab
     let isSelected: (T) -> Bool
     let titleKey: (T) -> String
     let onSelect: (T) -> Void
-    let accessibilityLabel: (T, Bool) -> String
     let accessibilityInputLabel: (T) -> String?
     let trailingSpacer: Bool
 
@@ -21,7 +20,6 @@ struct RadioButtonChooserView<T: Equatable & Identifiable>: View where T: Hashab
         isSelected: @escaping (T) -> Bool,
         titleKey: @escaping (T) -> String,
         onSelect: @escaping (T) -> Void,
-        accessibilityLabel: @escaping (T, Bool) -> String,
         accessibilityInputLabel: @escaping (T) -> String? = {_ in nil},
         trailingSpacer: Bool = true,
     ) {
@@ -29,7 +27,6 @@ struct RadioButtonChooserView<T: Equatable & Identifiable>: View where T: Hashab
         self.isSelected = isSelected
         self.titleKey = titleKey
         self.onSelect = onSelect
-        self.accessibilityLabel = accessibilityLabel
         self.accessibilityInputLabel = accessibilityInputLabel
         self.trailingSpacer = trailingSpacer
     }
@@ -43,7 +40,6 @@ struct RadioButtonChooserView<T: Equatable & Identifiable>: View where T: Hashab
                         title: languageSettings.localized(titleKey(option)),
                         isSelected: isSelected(option),
                         onTap: { onSelect(option) },
-                        accessibilityLabel: accessibilityLabel(option, isSelected(option)),
                         accessibilityInputLabel: accessibilityInputLabel(option)
                     )
                     .accessibilityIdentifier(String(describing: option))

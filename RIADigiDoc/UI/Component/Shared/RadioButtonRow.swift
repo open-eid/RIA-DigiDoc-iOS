@@ -6,20 +6,18 @@ import SwiftUI
 
 struct RadioButtonRow<T: Equatable>: View {
     @AppTheme private var theme
-    @Environment(LanguageSettings.self) private var languageSettings
     @AppTypography private var typography
 
     let title: String
     let isSelected: Bool
     let onTap: () -> Void
-    let accessibilityLabel: String
     let accessibilityInputLabel: String?
 
     private var accessibilityInputLabels: [String] {
         if let accessibilityInputLabel {
-            return [accessibilityInputLabel, accessibilityLabel]
+            return [accessibilityInputLabel, title]
         }
-        return [accessibilityLabel]
+        return [title]
     }
 
     var body: some View {
@@ -40,7 +38,7 @@ struct RadioButtonRow<T: Equatable>: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(accessibilityLabel)
+        .selectionControlAccessibility(label: title, isSelected: isSelected, role: .radioButton)
         .accessibilityInputLabels(accessibilityInputLabels)
     }
 }

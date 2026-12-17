@@ -222,13 +222,6 @@ struct EncryptionSettingsView: View {
                         onSelect: { serverOption in
                             dialogSelectedServerId = serverOption.id
                         },
-                        accessibilityLabel: { serverOption, isSelected in
-                            let title = languageSettings.localized(serverOption.titleKey)
-                            let selected = isSelected
-                            ? languageSettings.localized("Radiobutton selected")
-                            : languageSettings.localized("Radiobutton unselected")
-                            return "\(title) \(selected)"
-                        },
                         accessibilityInputLabel: {serverOption in serverOption.accessibilityInputLabel},
                         trailingSpacer: false
                     )
