@@ -1386,7 +1386,8 @@
 		DFDB14A12CC97B1000153876 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				APP_ICON_NAME = AppIconDev;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(APP_ICON_NAME)";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "RIADigiDoc/RIADigiDoc-Debug.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1444,7 +1445,8 @@
 		DFDB14A22CC97B1000153876 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				APP_ICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "$(APP_ICON_NAME)";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = RIADigiDoc/RIADigiDoc.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
