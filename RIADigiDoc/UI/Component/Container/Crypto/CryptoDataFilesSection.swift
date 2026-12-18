@@ -65,8 +65,10 @@ struct CryptoDataFilesSection: View {
     }
 
     private func openFile(_ dataFile: URL) {
-        selectedDataFile = dataFile
         Task {
+            guard await viewModel.isFileOpeningAllowed(dataFile: dataFile) else { return }
+            selectedDataFile = dataFile
+
             if await viewModel.isSivaConfirmationNeeded(dataFile: dataFile) {
                 showSivaMessage = true
             } else {

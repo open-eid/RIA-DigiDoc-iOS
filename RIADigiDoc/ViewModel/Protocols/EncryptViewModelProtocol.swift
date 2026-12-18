@@ -15,6 +15,7 @@ public protocol EncryptViewModelProtocol: Sendable {
     func encryptContainer() async
     @discardableResult func renameContainer(to newName: String) async -> URL?
     func getDataFileURL(_ dataFile: URL) async -> Result<URL, Error>
+    func isFileOpeningAllowed(dataFile: URL) async -> Bool
     func handleFileOpening(dataFile: URL, isSivaConfirmed: Bool) async
     func handleSaveFile(dataFile: URL) async
     func isSivaConfirmationNeeded(dataFile: URL) async -> Bool

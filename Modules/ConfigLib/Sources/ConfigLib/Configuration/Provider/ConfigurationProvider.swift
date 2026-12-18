@@ -96,6 +96,7 @@ public struct ConfigurationProvider: Codable, Sendable, Equatable, Loggable {
     public let cdoc2UseKeyserver: Bool
     public let cdoc2Conf: [String: CDOC2Conf]
     public let unsupportedAppVersion: String?
+    public let allowedExtensions: [String]?
 
     private enum CodingKeys: String, CodingKey {
         case metaInf = "META-INF"
@@ -119,6 +120,7 @@ public struct ConfigurationProvider: Codable, Sendable, Equatable, Loggable {
         case cdoc2UseKeyserver = "CDOC2-USE-KEYSERVER"
         case cdoc2Conf = "CDOC2-CONF"
         case unsupportedAppVersion = "RIADD-UNSUPPORTED"
+        case allowedExtensions = "ALLOWED-EXTENSIONS"
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -150,6 +152,7 @@ public struct ConfigurationProvider: Codable, Sendable, Equatable, Loggable {
         try container.encode(cdoc2UseKeyserver, forKey: .cdoc2UseKeyserver)
         try container.encode(cdoc2Conf, forKey: .cdoc2Conf)
         try container.encodeIfPresent(unsupportedAppVersion, forKey: .unsupportedAppVersion)
+        try container.encodeIfPresent(allowedExtensions, forKey: .allowedExtensions)
     }
 
     public init(from decoder: Decoder) throws {
@@ -180,6 +183,14 @@ public struct ConfigurationProvider: Codable, Sendable, Equatable, Loggable {
                 "Unable to decode unsupported app version: \(String(reflecting: error), privacy: .public)"
             )
             unsupportedAppVersion = nil
+        }
+        do {
+            allowedExtensions = try container.decodeIfPresent([String].self, forKey: .allowedExtensions)
+        } catch {
+            ConfigurationProvider.logger().error(
+                "Unable to decode allowed extensions: \(String(reflecting: error), privacy: .public)"
+            )
+            allowedExtensions = nil
         }
 
         let lastUpdateCheckString = try container.decodeIfPresent(
@@ -213,7 +224,8 @@ public struct ConfigurationProvider: Codable, Sendable, Equatable, Loggable {
         cdoc2DefaultKeyserver: String,
         cdoc2UseKeyserver: Bool,
         cdoc2Conf: [String: CDOC2Conf],
-        unsupportedAppVersion: String? = nil
+        unsupportedAppVersion: String? = nil,
+        allowedExtensions: [String]? = nil
     ) {
         self.metaInf = metaInf
         self.sivaUrl = sivaUrl
@@ -236,6 +248,7 @@ public struct ConfigurationProvider: Codable, Sendable, Equatable, Loggable {
         self.cdoc2UseKeyserver = cdoc2UseKeyserver
         self.cdoc2Conf = cdoc2Conf
         self.unsupportedAppVersion = unsupportedAppVersion
+        self.allowedExtensions = allowedExtensions
     }
 
     public func isAppVersionUnsupported(_ appVersion: String) -> Bool {

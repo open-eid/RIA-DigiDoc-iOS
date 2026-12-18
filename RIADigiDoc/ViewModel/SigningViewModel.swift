@@ -5,6 +5,7 @@ import Foundation
 import FactoryKit
 import LibdigidocLibSwift
 import CommonsLib
+import ConfigLib
 import UtilsLib
 import CryptoSwift
 
@@ -58,6 +59,7 @@ class SigningViewModel: SigningViewModelProtocol, Loggable {
     private let fileInspector: FileInspectorProtocol
     private let sivaRepository: SivaRepositoryProtocol
     private let containerUtil: ContainerUtilProtocol
+    private let configurationRepository: ConfigurationRepositoryProtocol
 
     private(set) var signedContainer: SignedContainerProtocol?
 
@@ -70,7 +72,8 @@ class SigningViewModel: SigningViewModelProtocol, Loggable {
         fileManager: FileManagerProtocol,
         fileInspector: FileInspectorProtocol,
         sivaRepository: SivaRepositoryProtocol,
-        containerUtil: ContainerUtilProtocol
+        containerUtil: ContainerUtilProtocol,
+        configurationRepository: ConfigurationRepositoryProtocol
     ) {
         self.sharedContainerViewModel = sharedContainerViewModel
         self.fileOpeningService = fileOpeningService
@@ -81,6 +84,7 @@ class SigningViewModel: SigningViewModelProtocol, Loggable {
         self.fileInspector = fileInspector
         self.sivaRepository = sivaRepository
         self.containerUtil = containerUtil
+        self.configurationRepository = configurationRepository
     }
 
     var currentContainerID: ObjectIdentifier? {
@@ -435,7 +439,17 @@ class SigningViewModel: SigningViewModelProtocol, Loggable {
         }
     }
 
+    func isFileOpeningAllowed(dataFile: DataFileWrapper) async -> Bool {
+        guard await configurationRepository.isFileOpeningAllowed(fileName: dataFile.fileName) else {
+            errorMessage = ToastMessage(key: "File extension cannot be opened")
+            return false
+        }
+        return true
+    }
+
     func handleFileOpening(dataFile: DataFileWrapper, isSivaConfirmed: Bool) async {
+        guard await isFileOpeningAllowed(dataFile: dataFile) else { return }
+
         let result = await getDataFileURL(dataFile)
 
         switch result {

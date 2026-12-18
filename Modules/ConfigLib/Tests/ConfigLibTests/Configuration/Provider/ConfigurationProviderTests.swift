@@ -84,4 +84,42 @@ struct ConfigurationProviderTests {
         #expect(decoded.unsupportedAppVersion == nil)
         #expect(decoded.sivaUrl == provider.sivaUrl)
     }
+
+    @Test
+    func decode_readsAllowedExtensions() throws {
+        let provider = try TestConfigurationProvider.mockConfigurationProvider(allowedExtensions: ["pdf", "txt"])
+
+        let data = try JSONEncoder().encode(provider)
+        let json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let decoded = try JSONDecoder().decode(ConfigurationProvider.self, from: data)
+
+        #expect(json["ALLOWED-EXTENSIONS"] as? [String] == ["pdf", "txt"])
+        #expect(decoded.allowedExtensions == ["pdf", "txt"])
+    }
+
+    @Test
+    func decode_returnNilAllowedExtensionsWhenKeyIsMissing() throws {
+        let provider = try TestConfigurationProvider.mockConfigurationProvider()
+
+        let decoded = try JSONDecoder().decode(ConfigurationProvider.self, from: JSONEncoder().encode(provider))
+
+        #expect(decoded.allowedExtensions == nil)
+    }
+
+    @Test
+    func decode_ignoresMalformedAllowedExtensions() throws {
+        let provider = try TestConfigurationProvider.mockConfigurationProvider()
+        var json = try #require(
+            JSONSerialization.jsonObject(with: JSONEncoder().encode(provider)) as? [String: Any]
+        )
+        json["ALLOWED-EXTENSIONS"] = "pdf"
+
+        let decoded = try JSONDecoder().decode(
+            ConfigurationProvider.self,
+            from: JSONSerialization.data(withJSONObject: json)
+        )
+
+        #expect(decoded.allowedExtensions == nil)
+        #expect(decoded.sivaUrl == provider.sivaUrl)
+    }
 }

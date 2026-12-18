@@ -6,6 +6,7 @@ import FactoryKit
 import CryptoSwift
 import CryptoObjCWrapper
 import CommonsLib
+import ConfigLib
 import UtilsLib
 import LibdigidocLibSwift
 
@@ -36,6 +37,7 @@ class EncryptViewModel: EncryptViewModelProtocol, Loggable {
     private let fileManager: FileManagerProtocol
     private let fileInspector: FileInspectorProtocol
     private let sivaRepository: SivaRepositoryProtocol
+    private let configurationRepository: ConfigurationRepositoryProtocol
 
     var encryptAction: (URL, [URL], [Addressee]) async throws -> any CryptoContainerProtocol =
         CryptoContainer.encrypt
@@ -71,7 +73,8 @@ class EncryptViewModel: EncryptViewModelProtocol, Loggable {
         fileUtil: FileUtilProtocol,
         fileManager: FileManagerProtocol,
         fileInspector: FileInspectorProtocol,
-        sivaRepository: SivaRepositoryProtocol
+        sivaRepository: SivaRepositoryProtocol,
+        configurationRepository: ConfigurationRepositoryProtocol
     ) {
         self.sharedContainerViewModel = sharedContainerViewModel
         self.fileOpeningService = fileOpeningService
@@ -81,6 +84,7 @@ class EncryptViewModel: EncryptViewModelProtocol, Loggable {
         self.fileManager = fileManager
         self.fileInspector = fileInspector
         self.sivaRepository = sivaRepository
+        self.configurationRepository = configurationRepository
     }
 
     func loadContainerData(cryptoContainer: CryptoContainerProtocol?) async {
@@ -371,7 +375,17 @@ class EncryptViewModel: EncryptViewModelProtocol, Loggable {
         }
     }
 
+    func isFileOpeningAllowed(dataFile: URL) async -> Bool {
+        guard await configurationRepository.isFileOpeningAllowed(fileName: dataFile.lastPathComponent) else {
+            errorMessage = ToastMessage(key: "File extension cannot be opened")
+            return false
+        }
+        return true
+    }
+
     func handleFileOpening(dataFile: URL, isSivaConfirmed: Bool) async {
+        guard await isFileOpeningAllowed(dataFile: dataFile) else { return }
+
         let result = await getDataFileURL(dataFile)
 
         switch result {

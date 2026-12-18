@@ -44,7 +44,8 @@ public class TestConfigurationProvider {
         cdoc2ConfName: String = "RIA",
         cdoc2ConfPostUrl: String = "https://cdoc2.example.ee:8443",
         cdoc2ConfFetchUrl: String = "https://cdoc2.example.ee:8444",
-        unsupportedAppVersion: String? = nil
+        unsupportedAppVersion: String? = nil,
+        allowedExtensions: [String]? = nil
     ) throws -> ConfigurationProvider {
         let metaInf = ConfigurationProvider.MetaInf(
             url: metaInfUrl,
@@ -100,7 +101,8 @@ public class TestConfigurationProvider {
             cdoc2DefaultKeyserver: cdoc2DefaultKeyserver,
             cdoc2UseKeyserver: cdoc2UseKeyserver,
             cdoc2Conf: cdoc2Conf,
-            unsupportedAppVersion: unsupportedAppVersion
+            unsupportedAppVersion: unsupportedAppVersion,
+            allowedExtensions: allowedExtensions
         )
     }
 

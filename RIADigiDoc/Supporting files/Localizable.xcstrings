@@ -2789,6 +2789,24 @@
         }
       }
     },
+    "File extension cannot be opened" : {
+      "comment" : "Error when opening a data file whose extension is not allowed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A file with this extension cannot be opened in RIA DigiDoc. Download the file to view it."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sellise laiendiga faili ei ole võimalik avada RIA DigiDocis. Faili vaatamiseks laadi see alla."
+          }
+        }
+      }
+    },
     "File saved" : {
       "comment" : "Alert success message for file saving",
       "extractionState" : "manual",

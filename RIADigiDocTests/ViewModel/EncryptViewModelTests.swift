@@ -3,6 +3,7 @@
 
 import CommonsLib
 import CommonsLibMocks
+import ConfigLibMocks
 import CryptoSwift
 import Foundation
 import LibdigidocLibSwiftMocks
@@ -14,6 +15,7 @@ struct EncryptViewModelTests {
 
     private let viewModel: EncryptViewModel
     private let mockSharedContainerViewModel = SharedContainerViewModelProtocolMock()
+    private let mockConfigurationRepository = ConfigurationRepositoryProtocolMock()
 
     init() {
         viewModel = EncryptViewModel(
@@ -24,7 +26,8 @@ struct EncryptViewModelTests {
             fileUtil: FileUtilProtocolMock(),
             fileManager: FileManagerProtocolMock(),
             fileInspector: FileInspectorProtocolMock(),
-            sivaRepository: SivaRepositoryProtocolMock()
+            sivaRepository: SivaRepositoryProtocolMock(),
+            configurationRepository: mockConfigurationRepository
         )
     }
 
@@ -263,5 +266,42 @@ struct EncryptViewModelTests {
         await viewModel.updateAsyncProperties()
 
         #expect(viewModel.isContainerEncryptedOrDecrypted == false)
+    }
+
+    @Test
+    func isFileOpeningAllowed_returnFalseAndReportErrorWhenExtensionIsNotAllowed() async throws {
+        let configuration = try TestConfigurationProvider.mockConfigurationProvider(allowedExtensions: ["pdf"])
+        mockConfigurationRepository.getConfigurationHandler = { configuration }
+
+        let isAllowed = await viewModel.isFileOpeningAllowed(dataFile: URL(filePath: "/mock/path/to/file.exe"))
+
+        #expect(!isAllowed)
+        #expect(viewModel.errorMessage == ToastMessage(key: "File extension cannot be opened"))
+    }
+
+    @Test
+    func isFileOpeningAllowed_returnTrueWhenExtensionIsAllowed() async throws {
+        let configuration = try TestConfigurationProvider.mockConfigurationProvider(allowedExtensions: ["pdf"])
+        mockConfigurationRepository.getConfigurationHandler = { configuration }
+
+        let isAllowed = await viewModel.isFileOpeningAllowed(dataFile: URL(filePath: "/mock/path/to/file.pdf"))
+
+        #expect(isAllowed)
+        #expect(viewModel.errorMessage == nil)
+    }
+
+    @Test(arguments: [true, false])
+    func handleFileOpening_doesNotExtractFileWhenExtensionIsNotAllowed(isSivaConfirmed: Bool) async throws {
+        let configuration = try TestConfigurationProvider.mockConfigurationProvider(allowedExtensions: ["pdf"])
+        mockConfigurationRepository.getConfigurationHandler = { configuration }
+        let container = stubContainer()
+        await viewModel.loadContainerData(cryptoContainer: container)
+        let dataFile = URL(filePath: "/mock/path/to/file.exe")
+
+        await viewModel.handleFileOpening(dataFile: dataFile, isSivaConfirmed: isSivaConfirmed)
+
+        #expect(container.saveDataFileCallCount == 0)
+        #expect(viewModel.previewFile == nil)
+        #expect(viewModel.errorMessage == ToastMessage(key: "File extension cannot be opened"))
     }
 }

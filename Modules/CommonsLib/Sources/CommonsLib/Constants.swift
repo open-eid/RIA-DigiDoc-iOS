@@ -110,6 +110,12 @@ public struct Constants {
         public static let DefaultConfigurationPropertiesFileName =
             "\(CacheConfigFolder)/configuration"
 
+        public static let DefaultAllowedExtensions = [
+            "ddoc", "bdoc", "edoc", "adoc", "asice", "cdoc", "asics", "txt", "doc", "docx", "odt", "ods", "tex",
+            "wks", "wps", "wpd", "rtf", "xlr", "xls", "xlsx", "pdf", "key", "odp", "pps", "ppt", "pptx", "png",
+            "jpg", "jpeg", "bmp", "ai", "gif", "ico", "ps", "psd", "tif", "tiff", "csv", "cdoc2"
+        ]
+
         public static let UpdateDatePropertyName = "configurationUpdateDate"
         public static let LastUpdateCheckDatePropertyName = "lastUpdateCheckDate"
         public static let VersionSerialPropertyName = "versionSerial"

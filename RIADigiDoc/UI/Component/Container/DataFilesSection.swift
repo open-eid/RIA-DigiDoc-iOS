@@ -57,8 +57,10 @@ struct DataFilesSection: View {
     }
 
     private func openFile(_ dataFile: DataFileWrapper) {
-        selectedDataFile = dataFile
         Task {
+            guard await viewModel.isFileOpeningAllowed(dataFile: dataFile) else { return }
+            selectedDataFile = dataFile
+
             if await viewModel.isSivaConfirmationNeeded(dataFile: dataFile) {
                 showSivaMessage = true
             } else {

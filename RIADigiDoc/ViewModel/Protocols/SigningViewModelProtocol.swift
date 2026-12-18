@@ -13,6 +13,7 @@ public protocol SigningViewModelProtocol: Sendable {
     func addDataFiles(_ files: [URL], to container: URL) async
     @discardableResult func renameContainer(to newName: String) async -> URL?
     func getDataFileURL(_ dataFile: DataFileWrapper) async -> Result<URL, Error>
+    func isFileOpeningAllowed(dataFile: DataFileWrapper) async -> Bool
     func handleFileOpening(dataFile: DataFileWrapper, isSivaConfirmed: Bool) async
     func handleSaveFile(dataFile: DataFileWrapper) async
     func isNestedContainer() -> Bool
